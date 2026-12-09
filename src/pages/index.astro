@@ -5,6 +5,7 @@ import TransformativeCoachingFP from "../components/TransformativeCoachingFP.ast
 import Testimonials from "../components/Testimonials.astro";
 import SignUpSection from "../components/SignUpSection.astro";
 import SectionDivider from "../components/SectionDivider.astro";
+import FeatherDivider from "../assets/feather-divider.webp";
 ---
 
 <BaseLayout
@@ -13,7 +14,7 @@ import SectionDivider from "../components/SectionDivider.astro";
 >
   <HeroSection />
   <TransformativeCoachingFP />
-  <SectionDivider />
+  <SectionDivider src={FeatherDivider} position="center 45%" />
   <Testimonials />
   <SignUpSection />
 </BaseLayout>
