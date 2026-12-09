@@ -75,6 +75,8 @@ const ContactPreview = createClass({
         "section",
         { className: "inner-power-section" },
         h("h2", { className: "contact-heading" }, get("innerPower", "heading")),
+        get("innerPower", "lead") &&
+          h("p", { className: "lead" }, get("innerPower", "lead")),
         ...paragraphs(get("innerPower", "text")).map((p) => h("p", {}, p)),
         get("innerPower", "closing") &&
           h("p", { className: "cursive-text" }, get("innerPower", "closing")),

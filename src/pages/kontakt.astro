@@ -52,13 +52,15 @@ const { intro, divider, innerPower } = page.data;
 
   <SectionDivider
     src={divider.image}
-    position="center 35%"
-    opacity={0.8}
+    position="center 15%"
+    opacity={0.52}
     height="150px"
+    marginTop="20px"
   />
 
   <section class="inner-power-section">
     <h2 class="contact-heading">{innerPower.heading}</h2>
+    {innerPower.lead && <p class="lead">{innerPower.lead}</p>}
     {paragraphs(innerPower.text).map((p) => <p>{p}</p>)}
     {innerPower.closing && <p class="cursive-text">{innerPower.closing}</p>}
     <a
@@ -114,8 +116,9 @@ const { intro, divider, innerPower } = page.data;
       padding-inline: 1.5rem;
     }
 
+    /* Lite luft så att blomavdelaren syns i nederkant när sidan öppnas */
     .contact-section {
-      padding-top: 80px;
+      padding-top: 30px;
     }
 
     .inner-power-section {
@@ -127,7 +130,7 @@ const { intro, divider, innerPower } = page.data;
     .contact-intro {
       width: 100%;
       max-width: 650px;
-      margin-bottom: 30px;
+      margin-bottom: 20px;
     }
 
     .contact-heading {
@@ -137,7 +140,7 @@ const { intro, divider, innerPower } = page.data;
       text-transform: uppercase;
       color: #cfa734;
       text-align: center;
-      margin: 0 0 30px 0;
+      margin: 0 0 20px 0;
     }
 
     .contact-intro p,
@@ -148,6 +151,10 @@ const { intro, divider, innerPower } = page.data;
 
     .cursive-text {
       font-style: italic;
+    }
+
+    .inner-power-section .lead {
+      font-weight: 600;
     }
 
     form {
@@ -169,7 +176,7 @@ const { intro, divider, innerPower } = page.data;
     }
 
     textarea {
-      height: 150px;
+      height: 120px;
       background-color: white;
       border: none;
       padding: 16px;

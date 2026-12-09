@@ -8,6 +8,7 @@ interface Props {
   position?: string;
   opacity?: number;
   height?: string;
+  marginTop?: string;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   position = "center 80%",
   opacity = 1,
   height = "180px",
+  marginTop = "80px",
 } = Astro.props;
 ---
 
@@ -36,9 +38,9 @@ const {
   }
 </section>
 
-<style define:vars={{ position, opacity, height }}>
+<style define:vars={{ position, opacity, height, marginTop }}>
   .section-divider {
-    margin-block: 80px;
+    margin-block: var(--marginTop) 80px;
     position: relative;
     height: var(--height);
     width: 100%;
