@@ -29,8 +29,7 @@ const {
         class="divider-img"
         src={src}
         alt=""
-        width="937"
-        height="521"
+        {...(src === BgImage ? { width: 937, height: 521 } : { width: 2000 })}
         loading="lazy"
         format="webp"
       />
