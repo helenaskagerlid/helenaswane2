@@ -10,6 +10,47 @@ const paragraphs = (text) =>
 
 const assetUrl = (getAsset, path) => (path ? getAsset(path).toString() : null);
 
+// Samma textformatering som src/utils/richText.ts (fetstil, kursiv, punktlistor)
+const escapeHtml = (text) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const inline = (text) =>
+  escapeHtml(text)
+    .replace(/\\([\\`*_{}\[\]()#+\-.!])/g, "$1")
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/__(.+?)__/g, "<strong>$1</strong>")
+    .replace(/\*(.+?)\*/g, "<em>$1</em>")
+    .replace(/(^|\W)_(.+?)_(?=\W|$)/g, "$1<em>$2</em>")
+    .replace(/\n/g, "<br />");
+const isListItem = (line) => /^\s*[-*]\s+/.test(line);
+const renderBlock = (block) => {
+  const runs = [];
+  for (const line of block.split("\n")) {
+    const list = isListItem(line);
+    const last = runs[runs.length - 1];
+    if (last && last.list === list) last.lines.push(line);
+    else runs.push({ list, lines: [line] });
+  }
+  return runs
+    .map(({ list, lines }) =>
+      list
+        ? `<ul>${lines
+            .map((line) => `<li>${inline(line.replace(/^\s*[-*]\s+/, ""))}</li>`)
+            .join("")}</ul>`
+        : `<p>${inline(lines.join("\n"))}</p>`
+    )
+    .join("");
+};
+const richText = (text) =>
+  (text || "")
+    .split(/\n\s*\n/)
+    .map((block) => block.trim())
+    .filter(Boolean)
+    .map(renderBlock)
+    .join("")
+    .replace(/<\/ul><ul>/g, "");
+const richDiv = (text) =>
+  h("div", { className: "rich-text", dangerouslySetInnerHTML: { __html: richText(text) } });
+
 const BlogPreview = createClass({
   render() {
     const { entry, getAsset, widgetFor } = this.props;
@@ -157,6 +198,105 @@ const HomePreview = createClass({
   },
 });
 
+const CoachingPreview = createClass({
+  render() {
+    const { entry, getAsset } = this.props;
+    const get = (...path) => entry.getIn(["data", ...path]);
+    const toJS = (value) => (value && value.toJS ? value.toJS() : value || []);
+    const buttonText = get("buttonText");
+    const bookDivider = () =>
+      h("div", { className: "book-divider" }, h("span", { className: "book-button" }, buttonText));
+    const faqImage = assetUrl(getAsset, get("faq", "image"));
+
+    return h(
+      "div",
+      { className: "tc-page" },
+      h(
+        "section",
+        { className: "tc-hero" },
+        h(
+          "div",
+          { className: "hero-inner" },
+          h(
+            "div",
+            { className: "hero-text" },
+            h("h1", { className: "tc-hero-heading" }, get("hero", "heading")),
+            get("hero", "quote") && h("p", { className: "tc-hero-quote" }, get("hero", "quote"))
+          ),
+          h("img", {
+            className: "tc-hero-img",
+            src: assetUrl(getAsset, get("hero", "image")),
+            alt: get("hero", "imageAlt") || "",
+          })
+        )
+      ),
+      ...toJS(get("sections")).flatMap((section) => [
+        h(
+          "section",
+          { className: "tc-section" + (section.image ? " has-image" : "") },
+          section.image &&
+            h(
+              "div",
+              { className: "section-image" },
+              h("img", { src: assetUrl(getAsset, section.image), alt: section.imageAlt || "" })
+            ),
+          h(
+            "div",
+            { className: "section-text" },
+            h("h2", { className: "section-heading" }, section.heading),
+            richDiv(section.text)
+          )
+        ),
+        section.showButton ? bookDivider() : null,
+      ]),
+      h(
+        "section",
+        { className: "faq-section" },
+        faqImage && h("img", { className: "faq-bg", src: faqImage, alt: "" }),
+        h(
+          "div",
+          { className: "faq-inner" },
+          h("h2", { className: "section-heading" }, get("faq", "heading")),
+          h(
+            "div",
+            { className: "faq-list" },
+            ...toJS(get("faq", "items")).map((item) =>
+              h(
+                "details",
+                { className: "faq-item", open: true },
+                h("summary", {}, item.question),
+                richDiv(item.answer)
+              )
+            )
+          )
+        )
+      ),
+      h(
+        "section",
+        { className: "stories-section" },
+        h("h2", { className: "section-heading" }, get("stories", "heading")),
+        get("stories", "subheading") &&
+          h("p", { className: "stories-subheading" }, get("stories", "subheading")),
+        h(
+          "div",
+          { className: "stories-grid" },
+          ...toJS(get("stories", "items")).map((story) =>
+            h(
+              "figure",
+              { className: "story" },
+              h("span", { className: "quote-mark" }, "\u201C"),
+              h("h3", { className: "story-title" }, story.title),
+              h("blockquote", {}, ...paragraphs(story.quote).map((p) => h("p", {}, p))),
+              h("figcaption", {}, "~ " + (story.name || ""))
+            )
+          )
+        ),
+        bookDivider()
+      )
+    );
+  },
+});
+
 const TextPagePreview = createClass({
   render() {
     const { entry, getAsset } = this.props;
@@ -280,7 +420,7 @@ CMS.registerPreviewStyle(
 CMS.registerPreviewStyle("/admin/preview.css");
 CMS.registerPreviewTemplate("blog", BlogPreview);
 CMS.registerPreviewTemplate("startsida", HomePreview);
-CMS.registerPreviewTemplate("transformativcoaching", TextPagePreview);
+CMS.registerPreviewTemplate("transformativcoaching", CoachingPreview);
 CMS.registerPreviewTemplate("ommig", TextPagePreview);
 CMS.registerPreviewTemplate("kontakt", ContactPreview);
 CMS.registerPreviewTemplate("nyhetsbrev", NewsletterPreview);

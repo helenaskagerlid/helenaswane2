@@ -1,36 +1,465 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
 import { paragraphs } from "../utils/paragraphs";
+import { richText } from "../utils/richText";
 
 // Redigeras i CMS:et (src/content/pages/transformativcoaching.yml)
 const page = await getEntry("coachingPage", "transformativcoaching");
 if (!page) throw new Error("src/content/pages/transformativcoaching.yml saknas");
-const { heading, text } = page.data;
+const { hero, buttonText, sections, faq, stories } = page.data;
 ---
 
-<BaseLayout title="Transformativ Coaching" description="">
-  <section class="tc-section">
-    <h2>{heading}</h2>
-    {paragraphs(text).map((p) => <p>{p}</p>)}
+<BaseLayout
+  title="Transformativ Coaching"
+  description="Transformativ coaching med Helena Swane: förändring inifrån, med hjälp av det undermedvetna."
+>
+  <section class="tc-hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1 class="tc-hero-heading">{hero.heading}</h1>
+        {hero.quote && <p class="tc-hero-quote">{hero.quote}</p>}
+      </div>
+      <Image
+        class="tc-hero-img"
+        src={hero.image}
+        alt={hero.imageAlt}
+        width={600}
+        loading="eager"
+      />
+    </div>
+    <svg
+      class="hero-wave"
+      viewBox="0 0 1440 120"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M0,70 C240,130 480,10 760,40 C1040,70 1240,120 1440,60 L1440,120 L0,120 Z"
+      ></path>
+    </svg>
+  </section>
+
+  {
+    sections.map((section) => (
+      <>
+        <section class:list={["tc-section", { "has-image": section.image }]}>
+          {section.image && (
+            <div class="section-image">
+              <Image
+                src={section.image}
+                alt={section.imageAlt ?? ""}
+                width={700}
+              />
+            </div>
+          )}
+          <div class="section-text">
+            <h2 class="section-heading">{section.heading}</h2>
+            <div class="rich-text" set:html={richText(section.text)} />
+          </div>
+        </section>
+        {section.showButton && (
+          <div class="book-divider">
+            <a class="book-button" href="/kontakt">
+              {buttonText}
+            </a>
+          </div>
+        )}
+      </>
+    ))
+  }
+
+  {
+    faq.items.length > 0 && (
+      <section class="faq-section">
+        {faq.image && (
+          <Image class="faq-bg" src={faq.image} alt="" width={1600} />
+        )}
+        <div class="faq-inner">
+          <h2 class="section-heading">{faq.heading}</h2>
+          <div class="faq-list">
+            {faq.items.map((item) => (
+              <details class="faq-item">
+                <summary>{item.question}</summary>
+                <div class="rich-text" set:html={richText(item.answer)} />
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="stories-section">
+    <h2 class="section-heading">{stories.heading}</h2>
+    {stories.subheading && <p class="stories-subheading">{stories.subheading}</p>}
+    <div class="stories-grid">
+      {
+        stories.items.map((story) => (
+          <figure class="story">
+            <span class="quote-mark" aria-hidden="true">
+              “
+            </span>
+            <h3 class="story-title">{story.title}</h3>
+            <blockquote>
+              {paragraphs(story.quote).map((p) => (
+                <p>{p}</p>
+              ))}
+            </blockquote>
+            <figcaption>~ {story.name}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+    <div class="book-divider">
+      <a class="book-button" href="/kontakt">{buttonText}</a>
+    </div>
   </section>
 </BaseLayout>
 
 <style>
-  .tc-section {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    height: 100vh;
-    padding-inline: 100px;
-    padding-block: 50px;
+  /* Samma färger och typsnitt som resten av sajten:
+     guld #cfa734, rosa #ff3b9c, text #5a5656, bakgrund #faf6f1 */
+
+  .tc-hero {
+    position: relative;
+    background-color: #fbe9eb;
+    padding: 60px 1.5rem 110px;
   }
 
-  h2 {
+  .hero-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    max-width: 1000px;
+    margin-inline: auto;
+  }
+
+  .hero-text {
+    max-width: 440px;
+  }
+
+  .tc-hero-heading {
+    font-size: clamp(1.8rem, 0.8rem + 3vw, 3rem);
     font-weight: 400;
-    font-size: 40px;
     text-transform: uppercase;
-    color: #2b2929;
+    color: #cfa734;
+    margin: 0 0 24px;
+  }
+
+  .tc-hero-quote {
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.6;
     margin: 0;
+  }
+
+  .tc-hero-img {
+    width: min(340px, 80vw);
+    height: auto;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(90, 86, 86, 0.12);
+  }
+
+  .hero-wave {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 80px;
+    fill: #faf6f1;
+  }
+
+  .tc-section {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    max-width: 1000px;
+    margin: 90px auto 0;
+    padding-inline: 1.5rem;
+  }
+
+  .section-text {
+    width: 100%;
+    max-width: 700px;
+  }
+
+  .has-image .section-text {
+    max-width: 560px;
+  }
+
+  .section-image {
+    flex: 0 0 300px;
+  }
+
+  .section-image img {
+    width: 100%;
+    height: 100%;
+    max-height: 640px;
+    object-fit: cover;
+    border-radius: 200px 200px 24px 24px;
+    opacity: 0.85;
+  }
+
+  .section-heading {
+    font-size: clamp(1.4rem, 0.2rem + 2vw, 2.5rem);
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #cfa734;
+    margin: 0 0 30px;
+  }
+
+  .rich-text {
+    line-height: 1.6;
+  }
+
+  .rich-text :global(p) {
+    margin: 0 0 1em;
+  }
+
+  .rich-text :global(strong) {
+    font-weight: 600;
+  }
+
+  /* En punktlista blir en rosa ruta, som i Canva */
+  .rich-text :global(ul) {
+    margin: 0 0 1.5em;
+    padding: 24px 28px 24px 48px;
+    background-color: #fbe9eb;
+    border-radius: 24px;
+  }
+
+  .rich-text :global(li) {
+    margin-block: 4px;
+  }
+
+  .rich-text :global(li::marker) {
+    color: #ff3b9c;
+  }
+
+  /* Boka-knapp mellan två tunna guldlinjer */
+  .book-divider {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    max-width: 700px;
+    margin: 50px auto 0;
+    padding-inline: 1.5rem;
+  }
+
+  .book-divider::before,
+  .book-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #cfa734;
+    opacity: 0.5;
+  }
+
+  .book-button {
+    padding: 16px 30px;
+    border-radius: 9999px;
+    background-color: #ff3b9c;
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+  }
+
+  .book-button:hover {
+    background-color: #d82094;
+  }
+
+  .faq-section {
+    position: relative;
+    margin-top: 100px;
+    padding: 80px 1.5rem;
+    overflow: hidden;
+  }
+
+  .faq-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 20%,
+      black 80%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 20%,
+      black 80%,
+      transparent
+    );
+  }
+
+  .faq-inner {
+    position: relative;
+    max-width: 700px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .faq-item {
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    cursor: pointer;
+    font-weight: 500;
+    list-style: none;
+    border-left: 6px solid #ff3b9c;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: "+";
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #ff3b9c;
+    transition: transform 0.2s;
+  }
+
+  .faq-item[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  .faq-item .rich-text {
+    padding: 4px 24px 8px 30px;
+  }
+
+  .stories-section {
+    max-width: 1000px;
+    margin: 90px auto 100px;
+    padding-inline: 1.5rem;
+    text-align: center;
+  }
+
+  .stories-section .section-heading {
+    margin-bottom: 10px;
+  }
+
+  .stories-subheading {
+    font-style: italic;
+    margin: 0 0 50px;
+  }
+
+  .stories-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    text-align: left;
+  }
+
+  .story {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 30px 34px;
+    background-color: white;
+    border-radius: 24px;
+    box-shadow: 0 6px 24px rgba(90, 86, 86, 0.06);
+  }
+
+  .story:nth-child(4n + 2),
+  .story:nth-child(4n + 3) {
+    background-color: #fbe9eb;
+  }
+
+  .quote-mark {
+    font-family: "Parisienne", cursive;
+    font-size: 5rem;
+    line-height: 0.7;
+    height: 34px;
+    color: #cfa734;
+    text-align: center;
+  }
+
+  .story-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: center;
+    margin: 16px 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(207, 167, 52, 0.5);
+  }
+
+  .story blockquote {
+    margin: 0;
+    flex: 1;
+    line-height: 1.6;
+  }
+
+  .story blockquote p {
+    margin: 0 0 1em;
+  }
+
+  .story figcaption {
+    font-style: italic;
+    margin-top: 6px;
+  }
+
+  @media (max-width: 800px) {
+    .hero-inner {
+      flex-direction: column-reverse;
+      gap: 30px;
+      text-align: center;
+    }
+
+    .tc-section {
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .section-image {
+      flex-basis: auto;
+      width: min(300px, 80vw);
+    }
+
+    .section-image img {
+      max-height: 360px;
+    }
+
+    .stories-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .story:nth-child(n) {
+      background-color: white;
+    }
+
+    .story:nth-child(even) {
+      background-color: #fbe9eb;
+    }
   }
 </style>
