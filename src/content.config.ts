@@ -28,6 +28,7 @@ const contactPage = defineCollection({
       }),
       innerPower: z.object({
         heading: z.string(),
+        lead: z.string().optional(),
         text: z.string(),
         closing: z.string().optional(),
         buttonText: z.string(),

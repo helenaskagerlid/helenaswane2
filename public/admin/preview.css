@@ -104,6 +104,10 @@ h3 {
   font-style: italic;
 }
 
+.inner-power-section .lead {
+  font-weight: 600;
+}
+
 .form-placeholder {
   display: flex;
   flex-direction: column;
@@ -139,7 +143,7 @@ h3 {
 .section-divider {
   position: relative;
   height: 150px;
-  margin: 80px -1.5rem;
+  margin: 30px -1.5rem 80px;
   overflow: hidden;
 }
 
@@ -147,8 +151,8 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 35%;
-  opacity: 0.8;
+  object-position: center 15%;
+  opacity: 0.52;
 }
 
 .section-divider::before,

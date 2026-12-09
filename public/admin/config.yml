@@ -215,6 +215,11 @@ collections:
               - label: "Rubrik"
                 name: "heading"
                 widget: "string"
+              - label: "Inledande mening (fetstil)"
+                name: "lead"
+                widget: "string"
+                required: false
+                hint: "Visas i fetstil direkt under rubriken."
               - label: "Text"
                 name: "text"
                 widget: "text"
