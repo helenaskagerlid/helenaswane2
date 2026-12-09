@@ -1,3 +1,151 @@
-heading: Transformativ Coaching
-text: |-
-  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Iusto, quam? Aspernatur optio ducimus tempore delectus tenetur, fugiat a inventore nobis nemo enim, dicta porro eaque quos, nisi impedit magnam deleniti! Dolore dolor obcaecati ducimus consectetur doloremque cupiditate at asperiores voluptas qui quas, animi iure explicabo sapiente autem placeat recusandae vel nostrum ea numquam id facilis provident iusto facere aliquid. Omnis voluptates architecto eligendi id ex quaerat, dolores modi quisquam consequatur eveniet, minima, nemo nulla optio. Non aperiam sit praesentium officiis tempore architecto enim nostrum ea similique repellendus molestias, tenetur culpa voluptas ex iusto ducimus aspernatur amet quibusdam debitis ipsum qui.
+hero:
+  heading: Transformativ Coaching
+  quote: Det jag älskar med transformativ coaching är att förändring inte handlar om att bli någon annan, utan om att få tillgång till det som redan finns inom dig.
+  image: /src/assets/media/helena-coaching.jpg
+  imageAlt: Helena Swane i vinröd jacka, leende framför en bokhylla och en vas med rosor
+buttonText: Boka session
+sections:
+  - heading: Upplever du att du sitter fast?
+    text: |-
+      Kanske märker du att du ofta hamnar i samma tankar, känslor eller reaktioner, även när du innerst inne vill något annat.
+
+      Du kanske håller tillbaka, anpassar dig, tvivlar på dig själv eller har svårt att få gjort det som känns viktigt för dig.
+
+      Och även om du har försökt göra annorlunda märker du kanske att du gång på gång hamnar tillbaka i samma mönster.
+
+      *Samtidigt finns en längtan efter mer riktning, lätthet och en starkare tillit till dig själv.*
+
+      I de här sessionerna arbetar vi med de mönster som påverkar hur du tänker, känner och reagerar, så att förändringen inte blir något du bara förstår, utan något du börjar uppleva inifrån.
+
+      **Transformativ coaching är för dig som längtar efter förändring, mer frihet eller en djupare kontakt med dig själv.**
+    showButton: true
+  - heading: Vad är Transformativ Coaching?
+    text: |-
+      Transformativ coaching (Change Work) är ett sätt att arbeta med förändring där vi utforskar de mönster som påverkar hur du tänker, känner och reagerar.
+
+      Många av våra reaktioner och beteenden sker automatiskt. Vi kan veta vad vi vill och ändå hamna i samma tankar, känslor eller val om och om igen.
+
+      Det betyder inte att det är något fel på dig. Det handlar om invanda mönster och ett inre system som har lärt sig att reagera på ett visst sätt för att skydda dig. Många av de här processerna sker på en omedveten nivå.
+
+      I de här sessionerna arbetar vi därför inte bara med att förstå varför något känns svårt. Vi arbetar med hjälp av det undermedvetna, där många av de mönster som formar hur vi tänker, känner och reagerar finns. När de här mönstren börjar förändras blir också nya sätt att tänka, känna och agera möjliga.
+
+      *Förändring handlar inte om att bli någon annan, utan om att ge utrymme åt fler delar av den du redan är.*
+
+      *Här får du möjlighet att komma mer i kontakt med de resurser, styrkor och möjligheter som redan finns inom dig.*
+  - heading: Hur jag arbetar
+    text: |-
+      Sessionerna formas alltid utifrån dig och det du behöver i stunden. Här finns utrymme att tryggt få vara med det som är, utan att något behöver forceras. Processen får ta form i den takt som känns bra för dig och ditt system.
+
+      Du blir guidad på ett mjukt, närvarande och intuitivt sätt. Vi följer en flexibel struktur som hjälper processen att få röra sig framåt i det som vill öppnas upp och förändras.
+
+      För mig är det viktigt att du aldrig ska känna att du behöver prestera, vara "duktig" eller vara på något annat sätt än den du är. Här får allt finnas och inget är fel.
+
+      Jag ser alltid sessionerna som ett gemensamt space där vi tillsammans utforskar det som vill visa sig, få ta plats eller förändras. Jag guidar och håller i processen, samtidigt som du är aktivt delaktig i den förändring du vill skapa.
+
+      Ibland känns ett skifte tydligt redan under sessionen och ibland märks det mer efteråt. Oavsett fortsätter den inre processen efter sessionen, när nya insikter, känslor och sätt att vara får möjlighet att landa och integreras.
+
+      *Intentionen med mitt arbete är att du ska få möjlighet att stärka kontakten med din egen förmåga att möta och finnas där för dig själv. Så att du kan känna alltmer trygghet, tillit och stöd inifrån.*
+    showButton: true
+  - heading: Hur en session går till
+    text: |-
+      En session är en guidad process där du får möjlighet att landa, känna in och vara med det som är aktuellt för dig just nu. Sessionerna sker online via Zoom, så att du kan sitta hemma eller på en annan plats där du känner dig trygg och ostörd.
+
+      Vi börjar med att utforska det du vill få hjälp med eller det som känns levande för dig i stunden. Du behöver inte ha alla svar, förbereda dig på något särskilt sätt eller berätta hela din historia. Fokus ligger på det som är relevant för den förändring du vill skapa här och nu.
+
+      Under sessionen guidar jag dig steg för steg genom olika processer där du får rikta uppmärksamheten inåt. Det kan likna en guidad meditation eller ett avslappnat och fokuserat tillstånd, men du är hela tiden vaken, medveten och delaktig.
+
+      Vi kan arbeta med frågor, kroppens signaler, nervsystemet, inre bilder, metaforer och andra metoder, beroende på vad som passar dig och det vi arbetar med.
+
+      Du behöver inte prestera, analysera eller göra rätt. Vi följer det som visar sig och arbetar i ett tempo som känns tryggt och hållbart för dig.
+
+      *Varje session är unik och formas utifrån dig, det du bär på och det som vill få ta plats här och nu.*
+    image: /src/assets/media/appelblom.jpg
+    imageAlt: Vita och rosa äppelblommor i mjukt ljus
+  - heading: Vad du kan få hjälp med
+    text: |-
+      Transformativ coaching är för dig som längtar efter förändring. Oavsett om du redan vet vad du vill förändra eller bara känner att något i livet skaver, tar energi eller inte riktigt känns som du önskar.
+
+      Det kan handla om att du ofta sätter andra först, har svårt att sätta gränser eller säger ja när du egentligen vill säga nej. Det kan också handla om självkritik, självtvivel, övertänkande eller en känsla av att du håller dig själv tillbaka.
+
+      Kanske vet du redan om vissa av dessa mönster och förstår varför du har dem rent logiskt. Men märker att du ändå hamnar i samma reaktioner, känslor eller beteenden om och om igen.
+
+      I sessionerna kan vi till exempel arbeta med:
+
+      - självkritik och känslan av att inte vara tillräcklig
+      - people pleasing och att anpassa dig för mycket till andra
+      - gränssättning och att våga säga nej
+      - oro, stress och övertänkande
+      - prokrastinering och motstånd
+      - att våga ta mer plats
+      - att känna större trygghet i dig själv
+      - att hitta riktning när något skaver eller känns oklart
+      - att ta steg mot det liv du längtar efter
+      - längtan efter mer frihet, inre trygghet och kontakt med dig själv
+
+      *Du behöver inte alltid veta exakt vad som behöver förändras. Det räcker att det finns en nyfikenhet på vad som skulle kunna bli annorlunda.*
+
+      **Det här är en inbjudan till att hitta hem till dig själv.**
+    showButton: true
+faq:
+  heading: Frågor och svar
+  image: /src/assets/media/appelblom.jpg
+  items:
+    - question: Exempelfråga 1 (byts ut mot Helenas frågor)
+      answer: Här kommer svaret på frågan. Texten fylls i när Helena skickat frågorna och svaren.
+    - question: Exempelfråga 2 (byts ut mot Helenas frågor)
+      answer: Här kommer svaret på frågan.
+    - question: Exempelfråga 3 (byts ut mot Helenas frågor)
+      answer: Här kommer svaret på frågan.
+stories:
+  heading: Klientberättelser
+  subheading: Några personliga upplevelser av Transformativ Coaching
+  items:
+    - title: En bättre relation till hela mig
+      quote: Var ska jag börja? Att ha haft sessioner en längre tid med Helena har gjort så stor skillnad för mig. Sessionerna i sig är väldigt kreativa, lekfulla och hjälper mig att skifta snabbt och kärleksfullt. Helena gör att de känns både trygga, varma och proffsiga. Nu känner jag mig generellt sett gladare och att jag har en högre energi. Men även de lägre perioderna är enklare att hantera tack vare alla verktyg jag fått av Helena. Bäst av allt är nog att jag fått en bättre relation till hela mig. Tusen tack!
+      name: Helena
+    - title: Trygg, sedd och omhändertagen
+      quote: |-
+        Jag bokade sessionen för att jag ville ha hjälp att släppa på vissa hinder och kände förtroende för dig.
+
+        Jag ser att du är som gjord för detta Helena, för jag kände mig trygg, sedd och omhändertagen. Så lekande lätt som du hjälpte mig att släpp på det som hindrat mig.
+
+        Helena är lyhörd och förtroendeingivande
+      name: Lisa
+    - title: Från uppgivenhet till ”Yes, jag fixar detta!”
+      quote: |-
+        Tack Helena för en underbar och lekfull session. ❤️ Fick mig att gå från att känna trötthet och uppgivenhet över min oförmåga att få gjort det jag tänkt till att känna glädje och "Yes, jag fixar detta!"
+
+        Din sprudlande glädje smittar av sig, du förmedlar samtidigt lugn och trygghet. Du gör det enkelt att känna möjlighet till förändring.
+
+        Jag kände direkt ett stort förtroende och det var lätt att prata med dig. Du är proffsig i ditt arbete och jag kan bara varmt rekommendera andra att jobba med dig.
+      name: Ulrica
+    - title: Clarity and empowerment
+      quote: |-
+        I had the opportunity to work with Helena and she is absolutely amazing!
+
+        After the session, I felt a sense of clarity and empowerment that I hadn't experienced before.
+
+        I wholeheartedly recommend her to anyone looking to live their life on a more easeful and fulfilling level. Her expertise, compassion, and guidance are invaluable, and I am grateful for the positive impact she has had on my life. 😍✨
+      name: Daniella
+    - title: Ett verktyg för livet
+      quote: |-
+        Av nyfikenhet och behov att komma fram till hur jag ska ändra på gamla vanor så anmälde jag med till att bli coachad av Helena.
+
+        Jag var lite nervös innan men Helena är så lugn och enkel så det släppte rätt fort.
+
+        Jag tycker att Helena kom med riktigt bra tekniker som jag kommer att använda till flera områden i mitt liv.
+
+        jag kan verkligen rekommendera Helena som kan förklara och kan komma in på problemet fort och lösningar på problemet.
+
+        Jag har fått ett verktyg för livet.
+
+        Tack ❤️
+      name: Therese
+    - title: Ett nytt sätt att se på det som varit svårt
+      quote: |-
+        Det var spännande att testa på hypnos och hur det hjälpte mig att förstå mer varför jag upplevde mitt problem. Nu kan jag se på det på ett annat sätt vilket gör stor skillnad!
+
+        Tack Helena för att du guidade mig genom sessionen på ditt varma och trygga sätt.
+
+        Jag vill verkligen rekommendera dig till alla som vill få hjälp till förändring!
+      name: Åsa

@@ -150,14 +150,115 @@ collections:
         label: "Transformativ coaching"
         file: "src/content/pages/transformativcoaching.yml"
         format: "yaml"
+        # Bilderna hamnar i src/assets så att Astro kan optimera dem
+        media_folder: "/src/assets/media"
+        public_folder: "/src/assets/media"
         fields:
-          - label: "Rubrik"
-            name: "heading"
+          - label: "Toppen av sidan"
+            name: "hero"
+            widget: "object"
+            fields:
+              - label: "Rubrik"
+                name: "heading"
+                widget: "string"
+              - label: "Citat (kursiv text under rubriken)"
+                name: "quote"
+                widget: "text"
+                required: false
+              - label: "Bild"
+                name: "image"
+                widget: "image"
+              - label: "Bildbeskrivning (för skärmläsare)"
+                name: "imageAlt"
+                widget: "string"
+          - label: "Text på Boka-knapparna"
+            name: "buttonText"
             widget: "string"
-          - label: "Text"
-            name: "text"
-            widget: "text"
-            hint: "Lämna en tom rad mellan stycken."
+          - label: "Avsnitt"
+            label_singular: "avsnitt"
+            name: "sections"
+            widget: "list"
+            summary: "{{fields.heading}}"
+            hint: "Dra i avsnitten för att ändra ordning."
+            fields:
+              - label: "Rubrik"
+                name: "heading"
+                widget: "string"
+              - label: "Text"
+                name: "text"
+                widget: "markdown"
+                minimal: true
+                modes: ["rich_text"]
+                buttons: ["bold", "italic", "bulleted-list"]
+                editor_components: []
+                hint: "Använd knapparna för fetstil, kursiv och punktlista. En punktlista visas i en rosa ruta."
+              - label: "Bild (valfri, visas till vänster om texten)"
+                name: "image"
+                widget: "image"
+                required: false
+              - label: "Bildbeskrivning (för skärmläsare)"
+                name: "imageAlt"
+                widget: "string"
+                required: false
+              - label: "Visa Boka-knapp efter avsnittet"
+                name: "showButton"
+                widget: "boolean"
+                default: false
+                required: false
+          - label: "Frågor och svar"
+            name: "faq"
+            widget: "object"
+            fields:
+              - label: "Rubrik"
+                name: "heading"
+                widget: "string"
+              - label: "Bakgrundsbild (valfri)"
+                name: "image"
+                widget: "image"
+                required: false
+              - label: "Frågor"
+                label_singular: "fråga"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.question}}"
+                fields:
+                  - label: "Fråga"
+                    name: "question"
+                    widget: "string"
+                  - label: "Svar"
+                    name: "answer"
+                    widget: "markdown"
+                    minimal: true
+                    modes: ["rich_text"]
+                    buttons: ["bold", "italic", "bulleted-list"]
+                    editor_components: []
+          - label: "Klientberättelser"
+            name: "stories"
+            widget: "object"
+            fields:
+              - label: "Rubrik"
+                name: "heading"
+                widget: "string"
+              - label: "Underrubrik"
+                name: "subheading"
+                widget: "string"
+                required: false
+              - label: "Berättelser"
+                label_singular: "berättelse"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.name}}: {{fields.title}}"
+                fields:
+                  - label: "Rubrik"
+                    name: "title"
+                    widget: "string"
+                  - label: "Berättelse"
+                    name: "quote"
+                    widget: "text"
+                    hint: "Lämna en tom rad mellan stycken."
+                  - label: "Namn"
+                    name: "name"
+                    widget: "string"
       - name: "ommig"
         label: "Om mig"
         file: "src/content/pages/ommig.yml"

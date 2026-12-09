@@ -90,10 +90,36 @@ const coachingPage = defineCollection({
     pattern: ["transformativcoaching.yml"],
     base: "src/content/pages",
   }),
-  schema: ({}) =>
+  schema: ({ image }) =>
     z.object({
-      heading: z.string(),
-      text: z.string(),
+      hero: z.object({
+        heading: z.string(),
+        quote: z.string().optional(),
+        image: image(),
+        imageAlt: z.string(),
+      }),
+      buttonText: z.string(),
+      sections: z.array(
+        z.object({
+          heading: z.string(),
+          text: z.string(),
+          image: image().optional(),
+          imageAlt: z.string().optional(),
+          showButton: z.boolean().optional(),
+        })
+      ),
+      faq: z.object({
+        heading: z.string(),
+        image: image().optional(),
+        items: z.array(z.object({ question: z.string(), answer: z.string() })),
+      }),
+      stories: z.object({
+        heading: z.string(),
+        subheading: z.string().optional(),
+        items: z.array(
+          z.object({ title: z.string(), quote: z.string(), name: z.string() })
+        ),
+      }),
     }),
 });
 
