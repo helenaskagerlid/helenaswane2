@@ -305,15 +305,18 @@ const { testimonials } = page.data;
           height: 350px;
         }
 
+        /* Bilden flyttad 40px åt vänster så att den hamnar mitt på skärmen.
+           Bloben flyttad 65px, eftersom formen sitter lite till höger i sin ruta,
+           så att bilden hamnar mitt i bloben */
         .svg-img {
-          top: -22%;
-          left: 3%;
+          top: calc(-22% - 5px);
+          left: calc(3% - 65px);
           height: 620px;
           width: 610px;
         }
 
         .testimonial-img {
-          left: 24%;
+          left: calc(24% - 40px);
           top: 17%;
           height: 370px;
           width: 360px;

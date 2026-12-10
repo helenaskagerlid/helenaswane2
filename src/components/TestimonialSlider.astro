@@ -50,7 +50,8 @@ const { items } = Astro.props;
 
   @media (max-width: 700px) {
     .slider-wrapper {
-      width: 400px;
+      /* Aldrig bredare än skärmen, så att båda pilarna syns */
+      width: min(400px, 100vw);
       height: 480px;
       overflow-y: visible;
     }
@@ -67,6 +68,12 @@ const { items } = Astro.props;
     border-radius: 15px;
     font-style: italic;
     padding: 40px 60px;
+  }
+
+  @media (max-width: 420px) {
+    .slide {
+      padding: 30px 48px;
+    }
   }
 
   .slide span {
