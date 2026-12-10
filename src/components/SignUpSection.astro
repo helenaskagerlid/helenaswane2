@@ -643,8 +643,11 @@ border-radius: 10%;
 }
 
 @media (max-width: 600px) {
-  #mc_embed_signup[data-astro-cid-z3262b6f]  {
-    max-width: 290px ;
+  /* Den rosa rutan får aldrig bli bredare än den ljusa rutan runt den */
+  #mc_embed_signup {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100%;
   }
 
   .sign-up-box {
