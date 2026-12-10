@@ -245,10 +245,12 @@ import { Image } from "astro:assets";
     fill: #f7da7c;
   }
 
+  /* När bilden ligger ovanför texten placeras trollspöet precis ovanför
+     rubriken, oavsett hur många rader rubriken blir, så att det aldrig täcker texten */
   @media (max-width: 1100px) {
     .magic-wand {
-      top: -155%;
-      left: -87;
+      top: -78px;
+      left: -38px;
     }
 
     .magic-wand-icon {
@@ -257,10 +259,6 @@ import { Image } from "astro:assets";
   }
 
   @media (max-width: 700px) {
-    .magic-wand {
-      top: -99%;
-      left: -13%;
-    }
 
     .magic-wand-icon {
       width: 85px;
