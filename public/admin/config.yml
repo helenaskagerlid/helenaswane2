@@ -143,6 +143,7 @@ collections:
                   - label: "Omdöme"
                     name: "quote"
                     widget: "text"
+                    hint: "Lämna en tom rad mellan styckena för att få luft emellan."
                   - label: "Namn"
                     name: "name"
                     widget: "string"
@@ -192,7 +193,22 @@ collections:
                 buttons: ["bold", "italic", "bulleted-list"]
                 editor_components: []
                 hint: "Använd knapparna för fetstil, kursiv och punktlista. En punktlista visas i en rosa ruta."
-              - label: "Bild (valfri, visas till vänster om texten)"
+              - label: "Placering av texten på datorn"
+                name: "placement"
+                widget: "select"
+                required: false
+                default: "center"
+                options:
+                  - { label: "Vänster", value: "left" }
+                  - { label: "Mitten", value: "center" }
+                  - { label: "Höger", value: "right" }
+                hint: "På mobilen ligger texten alltid i mitten. Avsnitt med bild har bilden till vänster."
+              - label: "Teckning (valfri, visas bredvid texten)"
+                name: "drawing"
+                widget: "image"
+                required: false
+                hint: "Passar för teckningar på vit eller genomskinlig bakgrund. Visas på motsatt sida om texten, och inte alls om avsnittet också har en bild."
+              - label: "Bild (valfri, visas till vänster om texten, ut mot kanten)"
                 name: "image"
                 widget: "image"
                 required: false
@@ -205,6 +221,12 @@ collections:
                 widget: "boolean"
                 default: false
                 required: false
+              - label: "Visa avdelare med hjärta efter avsnittet"
+                name: "showHeart"
+                widget: "boolean"
+                default: false
+                required: false
+                hint: "Tunna guldlinjer med ett litet hjärta. Visas inte om Boka-knappen är påslagen."
           - label: "Frågor och svar"
             name: "faq"
             widget: "object"
@@ -221,6 +243,7 @@ collections:
                 name: "items"
                 widget: "list"
                 summary: "{{fields.question}}"
+                hint: "På datorn visas första halvan i vänster kolumn och resten i höger. På mobilen visas alla i samma ordning som här."
                 fields:
                   - label: "Fråga"
                     name: "question"

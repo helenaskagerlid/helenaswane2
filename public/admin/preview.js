@@ -191,7 +191,7 @@ const HomePreview = createClass({
           "På sajten visas omdömena ett i taget i ett bildspel."
         ),
         ...(items ? items.toJS() : []).map(({ quote, name }) =>
-          h("div", { className: "slide" }, quote, h("span", {}, "- " + name))
+          h("div", { className: "slide" }, ...paragraphs(quote).map((p) => h("p", {}, p)), h("span", {}, "- " + name))
         )
       )
     );
@@ -206,6 +206,9 @@ const CoachingPreview = createClass({
     const buttonText = get("buttonText");
     const bookDivider = () =>
       h("div", { className: "book-divider" }, h("span", { className: "book-button" }, buttonText));
+    const faqItems = toJS(get("faq", "items"));
+    const half = Math.ceil(faqItems.length / 2);
+    const faqColumns = [faqItems.slice(0, half), faqItems.slice(half)];
     const faqImage = assetUrl(getAsset, get("faq", "image"));
 
     return h(
@@ -221,24 +224,44 @@ const CoachingPreview = createClass({
             "div",
             { className: "hero-text" },
             h("h1", { className: "tc-hero-heading" }, get("hero", "heading")),
-            get("hero", "quote") && h("p", { className: "tc-hero-quote" }, get("hero", "quote"))
+            get("hero", "quote") &&
+              h(
+                "div",
+                { className: "quote-wrap" },
+                h("span", { className: "big-quote" }, "\u201D"),
+                h("p", { className: "tc-hero-quote" }, get("hero", "quote"))
+              )
           ),
-          h("img", {
-            className: "tc-hero-img",
-            src: assetUrl(getAsset, get("hero", "image")),
-            alt: get("hero", "imageAlt") || "",
-          })
+          h(
+            "div",
+            { className: "tc-hero-frame" },
+            h("img", {
+              className: "tc-hero-img",
+              src: assetUrl(getAsset, get("hero", "image")),
+              alt: get("hero", "imageAlt") || "",
+            })
+          )
         )
       ),
       ...toJS(get("sections")).flatMap((section) => [
         h(
           "section",
-          { className: "tc-section" + (section.image ? " has-image" : "") },
+          {
+            className:
+              "tc-section placement-" + (section.placement || "center") + (section.image ? " has-image" : section.drawing ? " has-drawing" : ""),
+          },
           section.image &&
             h(
               "div",
               { className: "section-image" },
               h("img", { src: assetUrl(getAsset, section.image), alt: section.imageAlt || "" })
+            ),
+          section.drawing &&
+            !section.image &&
+            h(
+              "div",
+              { className: "section-drawing" },
+              h("img", { src: assetUrl(getAsset, section.drawing), alt: "" })
             ),
           h(
             "div",
@@ -247,6 +270,13 @@ const CoachingPreview = createClass({
             richDiv(section.text)
           )
         ),
+        section.showHeart && !section.showButton
+          ? h(
+              "div",
+              { className: "heart-divider" },
+              h("svg", { viewBox: "0 0 24 24", width: 26, height: 26 }, h("path", { d: "M12 21s-7.5-4.6-9.6-9.4C.9 8.2 3 4.5 6.6 4.5c2.2 0 3.9 1.3 5.4 3.2 1.5-1.9 3.2-3.2 5.4-3.2 3.6 0 5.7 3.7 4.2 7.1C19.5 16.4 12 21 12 21z" }))
+            )
+          : null,
         section.showButton ? bookDivider() : null,
       ]),
       h(
@@ -260,12 +290,24 @@ const CoachingPreview = createClass({
           h(
             "div",
             { className: "faq-list" },
-            ...toJS(get("faq", "items")).map((item) =>
+            ...faqColumns.map((items, col) =>
               h(
-                "details",
-                { className: "faq-item", open: true },
-                h("summary", {}, item.question),
-                richDiv(item.answer)
+                "div",
+                { className: "faq-column" },
+                ...items.map((item, row) =>
+                  h(
+                    "details",
+                    {
+                      className:
+                        "faq-item" +
+                        (row % 2 ? " bright" : "") +
+                        ((col * half + row) % 2 ? " bright-mobile" : ""),
+                      open: true,
+                    },
+                    h("summary", {}, item.question),
+                    richDiv(item.answer)
+                  )
+                )
               )
             )
           )
@@ -274,23 +316,35 @@ const CoachingPreview = createClass({
       h(
         "section",
         { className: "stories-section" },
-        h("h2", { className: "section-heading" }, get("stories", "heading")),
-        get("stories", "subheading") &&
-          h("p", { className: "stories-subheading" }, get("stories", "subheading")),
         h(
           "div",
-          { className: "stories-grid" },
-          ...toJS(get("stories", "items")).map((story) =>
-            h(
-              "figure",
-              { className: "story" },
-              h("span", { className: "quote-mark" }, "\u201C"),
-              h("h3", { className: "story-title" }, story.title),
-              h("blockquote", {}, ...paragraphs(story.quote).map((p) => h("p", {}, p))),
-              h("figcaption", {}, "~ " + (story.name || ""))
-            )
-          )
+          { className: "stories-header" },
+          h("h2", { className: "section-heading" }, get("stories", "heading")),
+          get("stories", "subheading") &&
+            h("p", { className: "stories-subheading" }, get("stories", "subheading"))
         ),
+        ...toJS(get("stories", "items"))
+          .reduce((rows, story, i) => (i % 2 ? rows[rows.length - 1].push(story) : rows.push([story]), rows), [])
+          .map((row, i) =>
+            h(
+              "div",
+              { className: "story-row" + (i % 2 ? " alt" : "") },
+              h(
+                "div",
+                { className: "stories-grid" },
+                ...row.map((story) =>
+                  h(
+                    "figure",
+                    { className: "story" },
+                    h("span", { className: "quote-mark" }, "\u201C"),
+                    h("h3", { className: "story-title" }, story.title),
+                    h("blockquote", {}, ...paragraphs(story.quote).map((p) => h("p", {}, p))),
+                    h("figcaption", {}, "~ " + (story.name || ""))
+                  )
+                )
+              )
+            )
+          ),
         bookDivider()
       )
     );
