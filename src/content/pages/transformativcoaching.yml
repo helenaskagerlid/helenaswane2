@@ -1,7 +1,7 @@
 hero:
   heading: Transformativ Coaching
   quote: Det jag älskar med transformativ coaching är att förändring inte handlar om att bli någon annan, utan om att få tillgång till det som redan finns inom dig.
-  image: /src/assets/media/helena-coaching.jpg
+  image: /src/assets/media/helena-coaching-beskuren.jpg
   imageAlt: Helena Swane i vinröd jacka, leende framför en bokhylla och en vas med rosor
 buttonText: Boka session
 sections:
@@ -20,6 +20,8 @@ sections:
       **Transformativ coaching är för dig som längtar efter förändring, mer frihet eller en djupare kontakt med dig själv.**
     showButton: true
   - heading: Vad är Transformativ Coaching?
+    placement: right
+    drawing: /src/assets/media/teckning-fjaril.png
     text: |-
       Transformativ coaching (Change Work) är ett sätt att arbeta med förändring där vi utforskar de mönster som påverkar hur du tänker, känner och reagerar.
 
@@ -33,6 +35,8 @@ sections:
 
       *Här får du möjlighet att komma mer i kontakt med de resurser, styrkor och möjligheter som redan finns inom dig.*
   - heading: Hur jag arbetar
+    placement: left
+    drawing: /src/assets/media/teckning-hjartblomma.png
     text: |-
       Sessionerna formas alltid utifrån dig och det du behöver i stunden. Här finns utrymme att tryggt få vara med det som är, utan att något behöver forceras. Processen får ta form i den takt som känns bra för dig och ditt system.
 
@@ -45,7 +49,7 @@ sections:
       Ibland känns ett skifte tydligt redan under sessionen och ibland märks det mer efteråt. Oavsett fortsätter den inre processen efter sessionen, när nya insikter, känslor och sätt att vara får möjlighet att landa och integreras.
 
       *Intentionen med mitt arbete är att du ska få möjlighet att stärka kontakten med din egen förmåga att möta och finnas där för dig själv. Så att du kan känna alltmer trygghet, tillit och stöd inifrån.*
-    showButton: true
+    showHeart: true
   - heading: Hur en session går till
     text: |-
       En session är en guidad process där du får möjlighet att landa, känna in och vara med det som är aktuellt för dig just nu. Sessionerna sker online via Zoom, så att du kan sitta hemma eller på en annan plats där du känner dig trygg och ostörd.
@@ -85,17 +89,103 @@ sections:
       *Du behöver inte alltid veta exakt vad som behöver förändras. Det räcker att det finns en nyfikenhet på vad som skulle kunna bli annorlunda.*
 
       **Det här är en inbjudan till att hitta hem till dig själv.**
-    showButton: true
+    showHeart: true
 faq:
   heading: Frågor och svar
   image: /src/assets/media/appelblom.jpg
   items:
-    - question: Exempelfråga 1 (byts ut mot Helenas frågor)
-      answer: Här kommer svaret på frågan. Texten fylls i när Helena skickat frågorna och svaren.
-    - question: Exempelfråga 2 (byts ut mot Helenas frågor)
-      answer: Här kommer svaret på frågan.
-    - question: Exempelfråga 3 (byts ut mot Helenas frågor)
-      answer: Här kommer svaret på frågan.
+    - question: "Hur vet jag om transformativ coaching passar mig?"
+      answer: |-
+        Transformativ coaching är för dig som känner att du vill skapa en verklig förändring och få en starkare kontakt med dig själv, det du känner och din egen förmåga.
+
+        Kanske vet du redan vad du vill få hjälp med, eller så känner du bara att något i livet skaver och att du längtar efter något annat. Transformativ coaching kan vara en hjälp i stort sett alla former av förändring eftersom vi arbetar med de inre mönster som påverkar hur du upplever dig själv, andra och livet.
+
+        Några av de områden som ofta återkommer i sessioner med mina klienter är självkritik, people pleasing, gränssättning, oro, övertänkande, prokrastinering eller en känsla av att hålla sig själv tillbaka. Det kan också handla om en önskan om *större självtillit, mer frihet, inre trygghet, tydligare riktning eller att kunna ta steg mot det liv du längtar efter*.
+
+        Det här arbetssättet passar dig som uppskattar en mjuk och trygg guidning där du får vara dig själv fullt ut, utan att behöva prestera eller ha alla svar från början.
+
+        Det passar också dig som är öppen för att utforska, känna efter och upptäcka nya perspektiv, snarare än att få färdiga råd eller snabba lösningar.
+
+        Ibland vävs även intuitiv vägledning in i sessionen, när det känns relevant och kan vara ett stöd i processen.
+
+        Min intention är att sessionerna ska hjälpa dig att stärka kontakten med din egen förmåga att möta och finnas där för dig själv. Så att du kan känna mer trygghet, tillit och stöd inifrån.
+    - question: "Hur skiljer sig transformativ coaching från vanlig coaching eller samtalsterapi?"
+      answer: |-
+        Många former av coaching fokuserar på mål, strategier, handling och beteendeförändring. Det är ett arbetssätt som kan passa väldigt bra i många situationer.
+
+        Syftet med transformativ coaching är inte att ge dig färdiga strategiska svar, utan att hjälpa dig att skapa bättre förutsättningar för att hitta dina egna svar, känna större trygghet i din förmåga och ta nästa steg på ett sätt som känns möjligt för dig.
+
+        Här får du hjälp med att utforska och arbeta med det som ligger bakom dina mönster och som påverkar hur du reagerar, känner, agerar eller upplever saker och ting.
+
+        Transformativ coaching är inte samtalsterapi och ersätter inte vård eller terapeutisk behandling. Även om tidigare erfarenheter kan vara en del av processen ligger fokus inte på att analysera eller prata om dem i detalj.
+
+        Du behöver inte gå igenom hela din historia eller utförligt beskriva det som har hänt. Vi arbetar i stället med hur de mönster som finns idag upplevs för dig och med att hjälpa ditt system att skapa nya sätt att reagera, känna och uppleva.
+    - question: "Vilka metoder använder du i sessionerna?"
+      answer: |-
+        Jag arbetar integrativt och väver samman olika metoder beroende på vad som passar dig och det vi arbetar med i stunden.
+
+        Det kan till exempel vara Integrative Change Work, hypnos, NLP, Mindful Tapping, att ta hjälp av det undermedvetna, kroppens signaler, inre bilder, resursaktivering, energimedicin och intuitiv vägledning.
+
+        Det finns ingen färdig mall som du behöver passa in i. Sessionerna formas utifrån dig, det som är aktuellt för dig och det som känns mest hjälpsamt här och nu.
+    - question: "Varför kan vi fastna i samma mönster om och om igen?"
+      answer: |-
+        Ofta handlar det inte om brist på vilja eller disciplin. Många invanda mönster har en funktion och har en gång hjälpt dig att känna dig trygg, undvika obehag eller hantera något som varit svårt eller hotfullt.
+
+        Det gör att det som en gång var hjälpsamt ibland kan fortsätta styra oss även när vi längtar efter något annat. I transformativ coaching arbetar vi med de här mönstren på en djupare nivå, ofta genom det undermedvetna, kroppen, nervsystemet och den inre upplevelsen, så att nya sätt att reagera, känna och agera kan bli möjliga.
+    - question: "Behöver jag prata om det som är tungt eller svårt?"
+      answer: |-
+        Nej, du väljer alltid själv hur mycket eller hur lite du vill prata om.
+
+        Du behöver inte berätta hela din historia eller gå in i svåra upplevelser i detalj för att förändring ska kunna ske. Ibland kan saker skifta utan att du ens behöver säga i klartext vad det handlar om.
+
+        Vi arbetar mer med hur något upplevs i dig här och nu och med de mönster, känslor och reaktioner som är redo att förändras. Processen utformas utifrån den takt som känns rätt och trygg för dig och ditt system.
+
+        Många upplever att sessionerna går djupare än de hade väntat sig, samtidigt som processen kan kännas förvånansvärt mjuk och enkel. Det handlar inte om att pressa fram förändring, utan om att skapa rätt förutsättningar för att något nytt ska kunna växa fram.
+    - question: "Är jag medveten under hypnos?"
+      answer: |-
+        Ja. När vi använder hypnos eller hypnosinspirerade processer är du hela tiden medveten, närvarande och delaktig.
+
+        Det handlar inte om scenhypnos, där det kan se ut som att man tappar kontrollen eller blir styrd av någon annan. Den form av hypnos vi använder i Transformativ Coaching handlar snarare om ett naturligt tillstånd av fokus och inre uppmärksamhet, ungefär som när du är djupt inne i en dagdröm, meditation eller visualisering.
+
+        Hypnos handlar inte om något konstigt eller mystiskt. Du kan prata, känna efter och vara med i processen hela tiden.
+    - question: "Vad betyder det att arbeta med kroppen och nervsystemet?"
+      answer: |-
+        Kroppen och nervsystemet påverkar hur vi reagerar, känner trygghet och tolkar olika situationer. Ibland kan en reaktion leva kvar i kroppen även när vi förstår med tanken att något egentligen är annorlunda nu.
+
+        I sessionerna tar vi hänsyn till det och arbetar på ett sätt som hjälper ditt system att känna mer trygghet, få tillgång till nya resurser och börja reagera på nya sätt.
+
+        Det kan till exempel handla om guidad avslappning, tapping eller andra enkla metoder som hjälper kroppen och nervsystemet att komma mer till ro.
+    - question: "Hur arbetar vi tillsammans under en session?"
+      answer: |-
+        Min roll är att guida dig, hålla i processen och skapa ett tryggt space där du kan utforska det som är viktigt för dig.
+
+        Jag kommer inte att tala om för dig vad du ska göra eller ha alla svar. I stället guidar jag dig så att gamla mönster får en möjlighet att skifta, samtidigt som du får mer kontakt med dina egna resurser, din inre visdom och nya sätt att uppleva det du vill förändra.
+
+        Du är aktivt delaktig i sessionen genom din närvaro, nyfikenhet och vilja att utforska.
+
+        Det är genom den gemensamma processen som nya perspektiv, resurser och möjligheter kan öppnas upp, så att du lättare kan hitta det som känns sant och möjligt för dig i vardagen.
+    - question: "Hur många sessioner behövs?"
+      answer: |-
+        Antal sessioner är individuellt och beror bland annat på vad du vill arbeta med, hur länge du har burit det med dig och hur processen utvecklas.
+
+        För vissa kan en enda session ge ett tydligt skifte eller en viktig öppning. För andra kan det behövas mer tid och utrymme för att följa processen, komma djupare och låta förändringen integreras på ett mer hållbart sätt.
+
+        Det går därför inte att säga på förhand hur snabbt förändringen kommer att ske. Ibland kan ett skifte ske snabbare än vi tror och ibland får processen ta mer tid.
+
+        Jag brukar rekommendera 2–3 sessioner för att ge processen tid att utvecklas och förändringen möjlighet att landa och integreras. Många upplever också att det känns värdefullt när sessionerna får bygga vidare på det som redan har börjat förändras.
+
+        Du är alltid välkommen att börja med en session och sedan känna in vad som känns som ett bra nästa steg för dig.
+    - question: "Plats och kostnad för en session?"
+      answer: |-
+        Sessionerna hålls på distans över Zoom så att du kan sitta hemma eller på en annan plats där du känner dig trygg och ostörd.
+
+        Just nu är priset för en session på 60 minuter 850 kr.
+
+        Jag erbjuder även paketpris för dig som vill boka 3 sessioner eller fler.
+
+        Som medlem i Din Inre Kraft eller prenumerant på mina mail får du även ett erbjudande när du bokar din första session.
+
+        Välkommen att höra av dig om du vill veta mer.
 stories:
   heading: Klientberättelser
   subheading: Några personliga upplevelser av Transformativ Coaching

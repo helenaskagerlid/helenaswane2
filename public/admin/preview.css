@@ -430,6 +430,10 @@ h3 {
   line-height: 1.5;
 }
 
+.slide p {
+  margin: 0 0 1em;
+}
+
 .slide span {
   font-weight: 600;
   display: block;
@@ -474,7 +478,7 @@ h3 {
 
   .tc-hero {
     position: relative;
-    background-color: #fbe9eb;
+    background-color: #fcdfe0;
     padding: 60px 1.5rem 110px;
   }
 
@@ -499,18 +503,56 @@ h3 {
     margin: 0 0 24px;
   }
 
+  .quote-wrap {
+    position: relative;
+  }
+
+  /* Stort, ljust citattecken bakom citatet, som i Canva */
+  .big-quote {
+    position: absolute;
+    top: -0.2em;
+    left: -0.18em;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 900;
+    font-size: 14rem;
+    line-height: 1;
+    color: white;
+    /* Spegelvänt och lite tjockare, som i Canva */
+    transform: scaleX(-1);
+    -webkit-text-stroke: 7px white;
+    opacity: 0.75;
+    pointer-events: none;
+    user-select: none;
+  }
+
   .tc-hero-quote {
+    position: relative;
     font-style: italic;
     font-size: 1.1rem;
     line-height: 1.6;
+    color: #c29723;
     margin: 0;
   }
 
-  .tc-hero-img {
-    width: min(340px, 80vw);
-    height: auto;
-    border-radius: 24px;
+  /* Bilden visas i samma format som i Canva (bilden är redan beskuren),
+     med luft ner till vågen */
+  .tc-hero-frame {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    width: min(360px, 80vw);
+    aspect-ratio: 891 / 1125;
+    margin-bottom: 0;
+    overflow: hidden;
+    border-radius: 28px;
     box-shadow: 0 10px 30px rgba(90, 86, 86, 0.12);
+  }
+
+  .tc-hero-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .hero-wave {
@@ -526,31 +568,107 @@ h3 {
     display: flex;
     justify-content: center;
     gap: 60px;
-    max-width: 1000px;
+    max-width: 1100px;
     margin: 90px auto 0;
     padding-inline: 1.5rem;
   }
 
+  /* Textblocken ligger lite åt vänster eller höger på datorn, som i Canva.
+     Väljs per avsnitt i CMS:et ("Placering") */
+  .placement-left {
+    justify-content: flex-start;
+  }
+
+  .placement-right {
+    justify-content: flex-end;
+  }
+
   .section-text {
     width: 100%;
-    max-width: 700px;
+    max-width: 640px;
+  }
+
+  /* Avsnitt med bild: rektangulär bild som går ut till vänsterkanten */
+  .tc-section.has-image {
+    max-width: none;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding-left: 0;
+    gap: clamp(40px, 8vw, 120px);
   }
 
   .has-image .section-text {
-    max-width: 560px;
+    max-width: 600px;
+  }
+
+  /* Rubriken ligger på en egen rad, så att bilden börjar där
+     brödtexten börjar och slutar där den slutar */
+  @media (min-width: 801px) {
+    .tc-section.has-image {
+      display: grid;
+      grid-template-columns: min(25vw, 360px) minmax(0, 600px);
+      row-gap: 0;
+    }
+
+    .has-image .section-text {
+      display: contents;
+    }
+
+    .has-image .section-heading {
+      grid-area: 1 / 2;
+    }
+
+    .has-image .section-image {
+      grid-area: 2 / 1;
+    }
+
+    .has-image .rich-text {
+      grid-area: 2 / 2;
+    }
+
+    .has-image .rich-text > :last-child {
+      margin-bottom: 0;
+    }
   }
 
   .section-image {
-    flex: 0 0 300px;
+    position: relative;
+    flex: 0 0 min(32vw, 460px);
   }
 
   .section-image img {
+    position: absolute;
+    inset: 0;
+    display: block;
     width: 100%;
     height: 100%;
-    max-height: 640px;
     object-fit: cover;
-    border-radius: 200px 200px 24px 24px;
     opacity: 0.85;
+  }
+
+  /* Teckning bredvid texten: på motsatt sida mot textblocket.
+     Multiply gör teckningens vita bakgrund genomskinlig */
+  .tc-section.has-drawing {
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .has-drawing.placement-left {
+    flex-direction: row-reverse;
+  }
+
+  .section-drawing {
+    flex: 0 1 340px;
+    display: flex;
+    justify-content: center;
+    mix-blend-mode: multiply;
+  }
+
+  .section-drawing img {
+    width: auto;
+    height: auto;
+    max-width: min(100%, 300px);
+    max-height: 480px;
   }
 
   .section-heading {
@@ -609,6 +727,34 @@ h3 {
     opacity: 0.5;
   }
 
+  /* Avdelare: tunna guldlinjer med ett litet hjärta i mitten */
+  .heart-divider {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 500px;
+    margin: 60px auto 0;
+    padding-inline: 1.5rem;
+    box-sizing: border-box;
+  }
+
+  .heart-divider::before,
+  .heart-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #cfa734;
+    opacity: 0.5;
+  }
+
+  .heart-divider svg {
+    flex: none;
+    fill: #fcc0c5;
+    stroke: #cfa734;
+    stroke-width: 1.2;
+  }
+
   .book-button {
     padding: 16px 30px;
     border-radius: 9999px;
@@ -637,41 +783,38 @@ h3 {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.3;
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent,
-      black 20%,
-      black 80%,
-      transparent
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      transparent,
-      black 20%,
-      black 80%,
-      transparent
-    );
+    opacity: 0.45;
   }
 
   .faq-inner {
     position: relative;
-    max-width: 700px;
+    max-width: 900px;
     margin-inline: auto;
     text-align: center;
   }
 
+  /* Två kolumner, varannan rad ljusrosa och varannan klarrosa, som i Canva */
   .faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+    gap: 18px 40px;
     text-align: left;
   }
 
+  .faq-column {
+    display: grid;
+    gap: 18px;
+  }
+
   .faq-item {
-    background-color: rgba(255, 255, 255, 0.8);
-    border-radius: 16px;
-    overflow: hidden;
+    background-color: #fcc0c5;
+    color: #5a5656;
+  }
+
+  .faq-item.bright {
+    background-color: #ff449f;
+    color: white;
   }
 
   .faq-item summary {
@@ -679,11 +822,13 @@ h3 {
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    padding: 18px 24px;
+    /* Plats för två rader, så att kolumnernas rader ligger i linje */
+    min-height: 68px;
+    box-sizing: border-box;
+    padding: 10px 18px;
     cursor: pointer;
     font-weight: 500;
     list-style: none;
-    border-left: 6px solid #ff3b9c;
   }
 
   .faq-item summary::-webkit-details-marker {
@@ -692,9 +837,8 @@ h3 {
 
   .faq-item summary::after {
     content: "+";
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     line-height: 1;
-    color: #ff3b9c;
     transition: transform 0.2s;
   }
 
@@ -703,14 +847,19 @@ h3 {
   }
 
   .faq-item .rich-text {
-    padding: 4px 24px 8px 30px;
+    padding: 18px 18px 6px;
+    /* Ljus bakgrund och mörk text, så att långa svar är lätta att läsa */
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #5a5656;
   }
 
   .stories-section {
-    max-width: 1000px;
-    margin: 90px auto 100px;
-    padding-inline: 1.5rem;
+    margin: 90px 0 100px;
+  }
+
+  .stories-header {
     text-align: center;
+    padding-inline: 1.5rem;
   }
 
   .stories-section .section-heading {
@@ -719,29 +868,30 @@ h3 {
 
   .stories-subheading {
     font-style: italic;
-    margin: 0 0 50px;
+    margin: 0 0 30px;
+  }
+
+  /* Varannat band ljusrosa, som i Canva */
+  .story-row {
+    padding: 40px 1.5rem;
+  }
+
+  .story-row.alt {
+    background-color: #fdf2f2;
   }
 
   .stories-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
-    text-align: left;
+    gap: 60px;
+    max-width: 900px;
+    margin-inline: auto;
   }
 
   .story {
     display: flex;
     flex-direction: column;
     margin: 0;
-    padding: 30px 34px;
-    background-color: white;
-    border-radius: 24px;
-    box-shadow: 0 6px 24px rgba(90, 86, 86, 0.06);
-  }
-
-  .story:nth-child(4n + 2),
-  .story:nth-child(4n + 3) {
-    background-color: #fbe9eb;
   }
 
   .quote-mark {
@@ -754,12 +904,20 @@ h3 {
   }
 
   .story-title {
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 600;
     text-align: center;
-    margin: 16px 0 20px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid rgba(207, 167, 52, 0.5);
+    margin: 12px 0 28px;
+  }
+
+  /* Kort guldlinje under rubriken */
+  .story-title::after {
+    content: "";
+    display: block;
+    width: 70%;
+    height: 1px;
+    margin: 14px auto 0;
+    background-color: #cfa734;
   }
 
   .story blockquote {
@@ -784,32 +942,66 @@ h3 {
       text-align: center;
     }
 
-    .tc-section {
+    .tc-section,
+    .tc-section.has-image {
       flex-direction: column;
       align-items: center;
       gap: 30px;
       margin-top: 60px;
+      padding-inline: 1.5rem;
     }
 
+    /* På mobilen: liten teckning ovanför texten */
+    .tc-section.has-drawing {
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-drawing {
+      flex: none;
+    }
+
+    .section-drawing img {
+      max-height: 200px;
+    }
+
+    /* På mobilen: bilden över hela bredden */
     .section-image {
       flex-basis: auto;
-      width: min(300px, 80vw);
+      align-self: stretch;
+      margin-inline: -1.5rem;
     }
 
     .section-image img {
-      max-height: 360px;
+      position: static;
+      height: auto;
+      aspect-ratio: 3 / 2;
     }
 
     .stories-grid {
       grid-template-columns: 1fr;
+      gap: 40px;
     }
 
-    .story:nth-child(n) {
-      background-color: white;
+    .faq-list {
+      grid-template-columns: 1fr;
     }
 
-    .story:nth-child(even) {
-      background-color: #fbe9eb;
+    /* En kolumn: varannan fråga ljusrosa och varannan klarrosa */
+    .faq-item,
+    .faq-item.bright {
+      background-color: #fcc0c5;
+      color: #5a5656;
+    }
+
+    .faq-item.bright-mobile {
+      background-color: #ff449f;
+      color: white;
+    }
+
+    .big-quote {
+      left: 50%;
+      transform: translateX(-75%) scaleX(-1);
     }
   }
 

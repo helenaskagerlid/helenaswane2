@@ -1,4 +1,6 @@
 ---
+import { paragraphs } from "../utils/paragraphs";
+
 interface Props {
   items: { quote: string; name: string }[];
 }
@@ -12,8 +14,9 @@ const { items } = Astro.props;
       {
         items.map(({ quote, name }) => (
           <div class="slide">
-            {quote}
-            <br />
+            {paragraphs(quote).map((p) => (
+              <p>{p}</p>
+            ))}
             <span>- {name}</span>
           </div>
         ))
@@ -37,7 +40,6 @@ const { items } = Astro.props;
   .slider-wrapper {
     position: relative;
     width: 650px;
-    height: 350px;
     overflow: hidden;
     margin: 2rem auto;
   }
@@ -52,8 +54,6 @@ const { items } = Astro.props;
     .slider-wrapper {
       /* Aldrig bredare än skärmen, så att båda pilarna syns */
       width: min(400px, 100vw);
-      height: 480px;
-      overflow-y: visible;
     }
   }
 
@@ -74,6 +74,11 @@ const { items } = Astro.props;
     .slide {
       padding: 30px 48px;
     }
+  }
+
+  /* Luft mellan styckena */
+  .slide p {
+    margin: 0 0 1em;
   }
 
   .slide span {
@@ -139,6 +144,20 @@ const { items } = Astro.props;
     navBtns.forEach((btn, i) => btn.classList.toggle("active", i === index));
   }
 
+  // Så länge visas varje omdöme innan nästa kommer (millisekunder)
+  const AUTOPLAY_MS = 20000;
+  let autoplay: ReturnType<typeof setInterval> | undefined;
+
+  function stopAutoplay() {
+    clearInterval(autoplay);
+  }
+
+  // Startar om tiden, så att ett nyss valt omdöme alltid visas hela tiden ut
+  function startAutoplay() {
+    stopAutoplay();
+    autoplay = setInterval(nextSlide, AUTOPLAY_MS);
+  }
+
   function nextSlide() {
     index = (index + 1) % slides.length;
     updateSlider();
@@ -149,17 +168,23 @@ const { items } = Astro.props;
     updateSlider();
   }
 
-  prevBtn!.addEventListener("click", prevSlide);
-  nextBtn!.addEventListener("click", nextSlide);
+  prevBtn!.addEventListener("click", () => {
+    prevSlide();
+    startAutoplay();
+  });
+  nextBtn!.addEventListener("click", () => {
+    nextSlide();
+    startAutoplay();
+  });
 
   navBtns.forEach((btn, i) => {
     btn.addEventListener("click", () => {
       index = i;
       updateSlider();
+      startAutoplay();
     });
   });
 
-  let autoplay = setInterval(nextSlide, 15000);
-
   updateSlider();
+  startAutoplay();
 </script>
