@@ -750,9 +750,15 @@ h3 {
 
   .heart-divider svg {
     flex: none;
-    fill: #fcc0c5;
+    fill: none;
     stroke: #cfa734;
-    stroke-width: 1.2;
+    stroke-width: 19;
+    stroke-linejoin: round;
+  }
+
+  .heart-divider svg.filled {
+    fill: #ff3b9c;
+    stroke: none;
   }
 
   .book-button {
@@ -999,9 +1005,9 @@ h3 {
       color: white;
     }
 
+    /* Till vänster som på datorn, men utan att hamna utanför skärmen */
     .big-quote {
-      left: 50%;
-      transform: translateX(-75%) scaleX(-1);
+      left: -0.08em;
     }
   }
 

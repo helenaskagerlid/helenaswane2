@@ -227,6 +227,14 @@ collections:
                 default: false
                 required: false
                 hint: "Tunna guldlinjer med ett litet hjärta. Visas inte om Boka-knappen är påslagen."
+              - label: "Hjärtats utseende"
+                name: "heartStyle"
+                widget: "select"
+                required: false
+                default: "outline"
+                options:
+                  - { label: "♡ Kontur i guld", value: "outline" }
+                  - { label: "♥ Ifyllt i rosa", value: "filled" }
           - label: "Frågor och svar"
             name: "faq"
             widget: "object"

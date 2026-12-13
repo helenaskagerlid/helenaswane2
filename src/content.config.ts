@@ -107,6 +107,7 @@ const coachingPage = defineCollection({
           imageAlt: z.string().optional(),
           showButton: z.boolean().optional(),
           showHeart: z.boolean().optional(),
+          heartStyle: z.enum(["outline", "filled"]).optional(),
           placement: z.enum(["left", "center", "right"]).optional(),
           drawing: image().optional(),
         })
