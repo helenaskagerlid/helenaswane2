@@ -198,6 +198,22 @@ const HomePreview = createClass({
   },
 });
 
+// Samma hjärtan som i src/pages/transformativcoaching.astro
+const HEARTS = {
+  outline: {
+    viewBox: "-205 107 410 448",
+    width: 29,
+    height: 32,
+    d: "M0 540C-110 440 -190 345 -190 248C-190 170 -145 122 -87 122C-40 122 -5 150 0 205C5 150 40 122 87 122C145 122 190 170 190 248C190 345 110 440 0 540Z",
+  },
+  filled: {
+    viewBox: "-135 210 270 312",
+    width: 22,
+    height: 25,
+    d: "M0 515C-10 470 -30 435 -68 390C-105 345 -129 318 -129 283C-129 243 -102 217 -68 217C-36 217 -12 240 0 280C12 240 36 217 68 217C102 217 129 243 129 283C129 318 105 345 68 390C30 435 10 470 0 515Z",
+  },
+};
+
 const CoachingPreview = createClass({
   render() {
     const { entry, getAsset } = this.props;
@@ -274,7 +290,16 @@ const CoachingPreview = createClass({
           ? h(
               "div",
               { className: "heart-divider" },
-              h("svg", { viewBox: "0 0 24 24", width: 26, height: 26 }, h("path", { d: "M12 21s-7.5-4.6-9.6-9.4C.9 8.2 3 4.5 6.6 4.5c2.2 0 3.9 1.3 5.4 3.2 1.5-1.9 3.2-3.2 5.4-3.2 3.6 0 5.7 3.7 4.2 7.1C19.5 16.4 12 21 12 21z" }))
+              h(
+                "svg",
+                {
+                  className: section.heartStyle || "outline",
+                  viewBox: HEARTS[section.heartStyle || "outline"].viewBox,
+                  width: HEARTS[section.heartStyle || "outline"].width,
+                  height: HEARTS[section.heartStyle || "outline"].height,
+                },
+                h("path", { d: HEARTS[section.heartStyle || "outline"].d })
+              )
             )
           : null,
         section.showButton ? bookDivider() : null,

@@ -50,6 +50,7 @@ sections:
 
       *Intentionen med mitt arbete är att du ska få möjlighet att stärka kontakten med din egen förmåga att möta och finnas där för dig själv. Så att du kan känna alltmer trygghet, tillit och stöd inifrån.*
     showHeart: true
+    heartStyle: outline
   - heading: Hur en session går till
     text: |-
       En session är en guidad process där du får möjlighet att landa, känna in och vara med det som är aktuellt för dig just nu. Sessionerna sker online via Zoom, så att du kan sitta hemma eller på en annan plats där du känner dig trygg och ostörd.
@@ -90,6 +91,7 @@ sections:
 
       **Det här är en inbjudan till att hitta hem till dig själv.**
     showHeart: true
+    heartStyle: filled
 faq:
   heading: Frågor och svar
   image: /src/assets/media/appelblom.jpg
@@ -203,7 +205,7 @@ stories:
       name: Lisa
     - title: Från uppgivenhet till ”Yes, jag fixar detta!”
       quote: |-
-        Tack Helena för en underbar och lekfull session. ❤️ Fick mig att gå från att känna trötthet och uppgivenhet över min oförmåga att få gjort det jag tänkt till att känna glädje och "Yes, jag fixar detta!"
+        Tack Helena för en underbar och lekfull session. Fick mig att gå från att känna trötthet och uppgivenhet över min oförmåga att få gjort det jag tänkt till att känna glädje och "Yes, jag fixar detta!"
 
         Din sprudlande glädje smittar av sig, du förmedlar samtidigt lugn och trygghet. Du gör det enkelt att känna möjlighet till förändring.
 
@@ -215,7 +217,7 @@ stories:
 
         After the session, I felt a sense of clarity and empowerment that I hadn't experienced before.
 
-        I wholeheartedly recommend her to anyone looking to live their life on a more easeful and fulfilling level. Her expertise, compassion, and guidance are invaluable, and I am grateful for the positive impact she has had on my life. 😍✨
+        I wholeheartedly recommend her to anyone looking to live their life on a more easeful and fulfilling level. Her expertise, compassion, and guidance are invaluable, and I am grateful for the positive impact she has had on my life.
       name: Daniella
     - title: Ett verktyg för livet
       quote: |-
@@ -229,7 +231,7 @@ stories:
 
         Jag har fått ett verktyg för livet.
 
-        Tack ❤️
+        Tack
       name: Therese
     - title: Ett nytt sätt att se på det som varit svårt
       quote: |-
