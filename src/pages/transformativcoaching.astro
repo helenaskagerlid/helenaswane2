@@ -46,11 +46,11 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
   <section class="tc-hero">
     <div class="hero-inner">
       <div class="hero-text">
+        {hero.quote && <span class="big-quote" aria-hidden="true" />}
         <h1 class="tc-hero-heading">{hero.heading}</h1>
         {
           hero.quote && (
             <div class="quote-wrap">
-              <span class="big-quote" aria-hidden="true">”</span>
               <p class="tc-hero-quote">{hero.quote}</p>
             </div>
           )
@@ -202,7 +202,7 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
 
   .tc-hero {
     position: relative;
-    background-color: #fcdfe0;
+    background-color: #ffe8e5;
     padding: 60px 1.5rem 110px;
   }
 
@@ -216,43 +216,46 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
   }
 
   .hero-text {
-    max-width: 440px;
+    position: relative;
+    flex: 0 1 540px;
+    min-width: 0;
   }
 
   .tc-hero-heading {
-    font-size: clamp(1.8rem, 0.8rem + 3vw, 3rem);
+    position: relative;
+    z-index: 1;
+    /* På en rad, som i Canva */
+    white-space: nowrap;
+    font-size: clamp(1.4rem, 2.75vw, 2.1rem);
     font-weight: 400;
     text-transform: uppercase;
     color: #cfa734;
-    margin: 0 0 24px;
+    margin: 0 0 18px;
   }
 
   .quote-wrap {
     position: relative;
   }
 
-  /* Stort, ljust citattecken bakom citatet, som i Canva */
+  /* Helenas citattecken från Canva, i sajtens bakgrundsfärg och lika
+     stort som i utkastet. Bilden används som mask, så färgen sätts här. */
   .big-quote {
     position: absolute;
-    top: -0.2em;
-    left: -0.18em;
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 900;
-    font-size: 14rem;
-    line-height: 1;
-    color: white;
-    /* Spegelvänt och lite tjockare, som i Canva */
-    transform: scaleX(-1);
-    -webkit-text-stroke: 7px white;
-    opacity: 0.75;
+    top: -12px;
+    left: -36px;
+    width: 60%;
+    aspect-ratio: 335 / 223;
+    background-color: #faf6f1;
+    -webkit-mask: url("/citattecken.png") no-repeat center / contain;
+    mask: url("/citattecken.png") no-repeat center / contain;
     pointer-events: none;
-    user-select: none;
   }
 
   .tc-hero-quote {
     position: relative;
+    z-index: 1;
     font-style: italic;
-    font-size: 1.1rem;
+    font-size: 1.25rem;
     line-height: 1.6;
     color: #c29723;
     margin: 0;
@@ -393,6 +396,11 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
     height: auto;
     max-width: min(100%, 300px);
     max-height: 480px;
+  }
+
+  /* Fjärilen lite mindre än hjärtblomman */
+  .section-drawing img[src*="fjaril"] {
+    max-width: min(100%, 250px);
   }
 
   .section-heading {
@@ -694,6 +702,10 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
       max-height: 200px;
     }
 
+    .section-drawing img[src*="fjaril"] {
+      max-height: 170px;
+    }
+
     /* På mobilen: bilden över hela bredden */
     .section-image {
       flex-basis: auto;
@@ -728,9 +740,17 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
       color: white;
     }
 
-    /* Till vänster som på datorn, men utan att hamna utanför skärmen */
+    /* Rubriken får bryta rad på mobilen. Citattecknet ligger till
+       vänster som på datorn, men utan att hamna utanför skärmen */
+    .tc-hero-heading {
+      white-space: normal;
+      font-size: 1.8rem;
+    }
+
     .big-quote {
-      left: -0.08em;
+      top: -8px;
+      left: -10px;
+      width: min(70%, 260px);
     }
   }
 </style>
