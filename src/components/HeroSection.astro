@@ -40,9 +40,13 @@ const { hero } = page.data;
     scroll-margin-top: 90px;
   }
 
+  /* Rutan slutar där Helena drog strecket i bilden (ca 88 % ned i
+     fotot), oavsett skärmstorlek. Bilden täcker antingen bredden
+     (66.65vw hög) eller 115vh, och ligger 15vh ovanför rutan.
+     Aldrig högre än skärmen. */
   .wrapper {
     position: relative;
-    height: 100vh;
+    height: min(100vh, max(86vh, calc(58.7vw - 15vh)));
     width: 100%;
     overflow: hidden;
   }
@@ -63,10 +67,10 @@ const { hero } = page.data;
      så att handen i lavendelbilden hamnar högre upp */
   .hero-img {
     position: absolute !important;
-    top: -15%;
+    top: -15vh;
     left: 0;
     width: 100%;
-    height: 115%;
+    height: 115vh;
     object-fit: cover;
     object-position: center top;
     z-index: 1;
@@ -81,7 +85,7 @@ const { hero } = page.data;
 
   .heading-wrapper {
     position: absolute;
-    top: 50%;
+    top: 50vh;
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 3;

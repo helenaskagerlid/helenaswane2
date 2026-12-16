@@ -239,12 +239,12 @@ const CoachingPreview = createClass({
           h(
             "div",
             { className: "hero-text" },
+            get("hero", "quote") ? h("span", { className: "big-quote" }) : null,
             h("h1", { className: "tc-hero-heading" }, get("hero", "heading")),
             get("hero", "quote") &&
               h(
                 "div",
                 { className: "quote-wrap" },
-                h("span", { className: "big-quote" }, "\u201D"),
                 h("p", { className: "tc-hero-quote" }, get("hero", "quote"))
               )
           ),
