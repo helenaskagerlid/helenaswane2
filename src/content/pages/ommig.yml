@@ -1,5 +1,70 @@
-heading: Om Helena
-text: |-
-  Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit, error. Ad ipsam eligendi suscipit pariatur atque optio odio quisquam iste in quia? Nobis soluta tenetur dolor maiores totam illo ratione eos eligendi inventore earum adipisci illum sapiente odio molestias exercitationem nostrum officia ipsam, laborum sequi. Est, officiis vero? Iure neque, eaque numquam eius, facilis alias repellat fuga optio, consectetur perspiciatis similique. Magnam esse perferendis ipsum corporis numquam in enim ullam quasi culpa, inventore atque illo maiores consequatur sit. Tenetur voluptatem exercitationem ullam necessitatibus debitis, aspernatur temporibus tempore, beatae dolores maiores nesciunt dolorem cum. Libero, itaque quod numquam similique debitis error.
-image: /src/assets/media/blobhelena.png
-imageAlt: Helena Swane
+about:
+  heading: Om mig
+  intro: Hej! Jag heter Helena Swane och arbetar med Transformativ Coaching och Change Work.
+  text: |-
+    Så kul att du har hittat hit! Kanske är du precis som jag intresserad av hur vi kan hjälpa oss själva att må bättre.
+
+    *2014 tog jag steget att lämna min anställning och följa det som mitt hjärta drömde om.*
+
+    Med ett stort intresse för välmående som grund började jag inom näringslära och fysisk hälsa för att idag ha landat inom känslomässigt och mentalt välmående. På vägen har jag även fördjupat mig inom sådant som healing, Energimedicin, spirituell vägledning, somatiska metoder och återhämtning för nervsystemet.
+
+    Ju mer jag lärde mig om dessa ämnen, desto tydligare blev det hur viktig kopplingen är mellan kropp och sinne. Hur allt hör ihop och hur värdefullt det är att arbeta från flera olika håll och synsätt.
+
+    Det i sin tur ledde mig vidare till Integrative Change Work samt hypnos och idag väver jag ihop det jag har lärt mig och använder mig av olika perspektiv, metoder och verktyg i mina sessioner med Transformativ Coaching.
+
+    *Min egen resa är anledningen till att jag arbetar med det jag gör idag.*
+
+    Jag vet mycket väl hur det är att fastna i övertänkande, vilja göra rätt, försöka undvika att bli missförstådd, tvivla på sig själv och ibland lyssna mer på det som är runtomkring än på den egna inre rösten.
+
+    Det är också en av anledningarna till att det ligger mig så varmt om hjärtat att hjälpa andra att bli starkare och tryggare i sig själva.
+
+    Jag tror inte heller att vi måste bli “färdiga” i vår inre utveckling eller att vi ska vara perfekta på något sätt. För mig är det en gåva att vi har möjligheten att fortsätta lära känna oss själva och få större frihet i hur vi möter det som livet väcker inom oss.
+
+    *En viktig del för mig i mitt arbete är att hjälpa andra hjälpa sig själva.*
+
+    Tanken är inte att jag ska bli ytterligare en röst utanför dig själv som säger vad du borde göra eller vad som är rätt för dig. Jag finns här för att ge dig vägledning och guidning till att hitta din egen inre trygghet, komma i kontakt med dina resurser och det som känns sant för dig.
+
+    *Hjärtat i mitt arbete är att hjälpa dig att kunna lita mer på dig själv och din egen förmåga.*
+
+    För mig handlar förändring om att få känna sig friare och tryggare i sig själv. Att få större förståelse, fler val och mer frihet att vara den du är.
+
+    Jag finns online och ser fram emot att träffa dig.
+
+    Varmt välkommen <3
+
+    Helena Swane
+  image: /src/assets/media/helena-om-mig.jpg
+  imageAlt: Helena Swane ler mot kameran under ett grönskande träd
+  drawing: /src/assets/media/teckning-alva.png
+voices:
+  heading: Andras röster om mig
+  subheading: Några ord från personer som har mött mig i sessioner
+  image: /src/assets/media/rosa-fjadrar.jpg
+  items:
+    - quote: Att vara hos Helena på session är som att vara på SPA för själen!
+      name: Erica
+    - quote: Helena är min Feelgood coach!
+      name: Ava
+    - quote: Du har ett lugn, en trovärdighet och massor med kunskap vilket gör mig trygg.
+      name: Susanne
+    - quote: If you, like me, value a gentle, warm and calming presence in a coach, then Helena is such a good choice.
+      name: Keely
+    - quote: Helena är otroligt kompetent inom sina områden samtidigt som hon är en otroligt varm och inkännande person som jag känner mig fullständigt trygg med.
+      name: Sandra
+    - quote: Hon har verkligen tagit in och lyssnat på vad jag behöver hjälp med och utifrån det gett mig precis det som jag behöver.
+      name: Sonja
+education:
+  heading: Jag är nog lite av en evig student ;)
+  subheading: Här är några av de utbildningar och metoder som är med och formar mitt arbetssätt idag
+  items:
+    - Pågående, Client Shift Academy via James Tripp
+    - HEAL Nervous System via Somia International
+    - Certification Integrative Hypnosis 2.0 via Melissa Tiers Center for Integrative Hypnosis
+    - Certification Integrative Change Work via Melissa Tiers Center for Integrative Hypnosis
+    - Certification Eden Energy Medicine Year 1 via The Eden Method
+    - Certifierad Mindful Tapper via Center för Energipsykologi/EPICA
+    - Certifierad Angel Card Reader via Doreen Virtue och Radleigh Valentine
+    - Certifierad Pure Energy Healer via Mark Bajerski
+    - Certifierad Hälso- och Livsstilsterapeut via Holistic Health Academy
+    - Certifierad Raw Life Educator via Erica Palmcrantz
+  drawing: /src/assets/media/teckning-guldblomma.png

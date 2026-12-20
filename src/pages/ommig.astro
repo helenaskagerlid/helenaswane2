@@ -1,133 +1,316 @@
 ---
-import RoundGlowingBorder from "../animations/RoundGlowingBorder.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import VoicesSection from "../components/VoicesSection.astro";
 import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
-import { paragraphs } from "../utils/paragraphs";
+import { richText } from "../utils/richText";
 
 // Redigeras i CMS:et (src/content/pages/ommig.yml)
 const page = await getEntry("aboutPage", "ommig");
 if (!page) throw new Error("src/content/pages/ommig.yml saknas");
-const { heading, text, image, imageAlt } = page.data;
+const { about, voices, education } = page.data;
 ---
 
-<BaseLayout title="Om mig">
-  <section class="about-helena-section section-inner">
-    <div class="about-helena-content-wrapper">
-      <h2 class="about-helena-heading">{heading}</h2>
-
-      {paragraphs(text).map((p) => <p>{p}</p>)}
+<BaseLayout
+  title="Om mig"
+  description="Helena Swane arbetar med Transformativ Coaching och Change Work. Läs om hennes resa, utbildningar och arbetssätt."
+>
+  <section class="about-section">
+    <h1 class="about-heading">{about.heading}</h1>
+    <div class="about-box">
+      <div class="about-portrait">
+        <Image
+          class="about-photo"
+          src={about.image}
+          alt={about.imageAlt}
+          width={560}
+          loading="eager"
+        />
+        <img class="about-ring" src="/ram-skimmer.png" alt="" />
+      </div>
+      {
+        about.drawing && (
+          <Image class="about-fairy" src={about.drawing} alt="" width={360} />
+        )
+      }
+      <p class="about-intro">{about.intro}</p>
+      <div class="about-text" set:html={richText(about.text)} />
     </div>
+  </section>
 
-    <div class="image-wrapper">
-      <svg
-        viewBox="0 0 200 200"
-        xmlns="http://www.w3.org/2000/svg"
-        class="svg-blob"
-      >
-        <defs>
-          <linearGradient id="blobGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e35b7d">
-              <animate
-                attributeName="stop-color"
-                values="
-      #e35b7d;
-      #ef6c8f;
-      #f492b8;
-      #f7a3c6;
-      #fcd1e3;
-      #cc4668;
-      #e35b7d;
-      #ef6c8f;
-      #f492b8;
-      #f7a3c6;
-      #e35b7d
-    "
-                dur="35s"
-                repeatCount="indefinite"></animate>
-            </stop>
+  <VoicesSection {...voices} />
 
-            <stop offset="100%" stop-color="#f26fa0">
-              <animate
-                attributeName="stop-color"
-                values="
-      #f7a3c6;
-      #fcd1e3;
-      #e35b7d;
-      #cc4668;
-      #ef6c8f;
-      #f492b8;
-      #f7a3c6;
-      #cc4668;
-      #f26fa0
-      #f7a3c6;
-    "
-                dur="35s"
-                repeatCount="indefinite"></animate>
-            </stop>
-          </linearGradient>
-        </defs>
-
-        <path
-          fill="url(#blobGradient)"
-          d="M45.7,-73.1C57.8,-63.5,65,-48.2,70.8,-33C76.7,-17.9,81.2,-2.8,81,12.9C80.7,28.6,75.7,44.9,65.6,57.3C55.6,69.7,40.5,78.2,24.2,83.5C7.9,88.8,-9.7,90.9,-24.6,85.7C-39.6,80.5,-51.8,68,-63,54.8C-74.2,41.6,-84.3,27.6,-87.6,11.9C-90.8,-3.7,-87.2,-20.9,-78.8,-34.6C-70.4,-48.2,-57.1,-58.2,-43.2,-67C-29.2,-75.7,-14.6,-83.1,1.1,-84.9C16.9,-86.6,33.7,-82.7,45.7,-73.1Z"
-          transform="translate(100 100)"></path>
-      </svg>
-      <Image
-        class="about-helena-img"
-        src={image}
-        alt={imageAlt}
-        width={800}
-        loading="lazy"
-        format="webp"
-      />
+  <section class="education-section">
+    <div class="education-header">
+      <h2 class="about-heading">{education.heading}</h2>
+      {
+        education.subheading && (
+          <p class="about-subheading">{education.subheading}</p>
+        )
+      }
+    </div>
+    <div class="education-frame">
+      <ul class="education-list">
+        {education.items.map((item) => <li>{item}</li>)}
+      </ul>
+      {
+        education.drawing && (
+          <Image
+            class="education-flower"
+            src={education.drawing}
+            alt=""
+            width={240}
+          />
+        )
+      }
+    </div>
+    <div class="about-divider" aria-hidden="true">
+      <img src="/hjarta-guld.png" alt="" width="170" height="146" />
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .about-helena-heading {
-    font-weight: 400;
-    font-size: 40px;
+  /* Samma färger och typsnitt som resten av sajten:
+     guld #cfa734, text #5a5656, bakgrund #faf6f1 */
+
+  .about-heading {
+    font-size: clamp(1.4rem, 0.2rem + 2vw, 2.5rem);
+    font-weight: 500;
     text-transform: uppercase;
-    color: #2b2929;
+    color: #cfa734;
     margin: 0;
   }
-  .about-helena-section {
+
+  .about-subheading {
+    font-size: 1.1rem;
+    margin: 10px 0 0;
+  }
+
+  .about-section {
+    box-sizing: border-box;
+    max-width: calc(1000px + 3rem);
+    margin: 0 auto;
+    padding: 50px 1.5rem 0;
+  }
+
+  /* Rubriken och den vita rutan börjar på samma linje.
+     Porträttet sticker ut till vänster om dem, som i Canva */
+  .about-section .about-heading {
+    margin-left: 110px;
+  }
+
+  .about-box {
+    position: relative;
+    margin: 125px 0 0 110px;
+    padding: 64px 60px 50px;
+    background-color: rgba(255, 255, 255, 0.59);
+    border-radius: 48px;
+  }
+
+  .about-portrait {
+    position: absolute;
+    top: -90px;
+    left: -110px;
+    width: 260px;
+    height: 260px;
+  }
+
+  .about-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 2%;
+    border-radius: 50%;
+  }
+
+  /* Helenas skimrande ring, lite större än fotot så att den
+     ligger precis över fotots kant */
+  .about-ring {
+    position: absolute;
+    top: -8.8%;
+    left: -8.8%;
+    width: 117.6%;
+    max-width: none;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .about-fairy {
+    position: absolute;
+    top: -95px;
+    right: 18px;
+    width: 170px;
+    height: auto;
+  }
+
+  .about-intro {
     display: flex;
     align-items: center;
-    gap: 50px;
-    height: 100vh;
-    width: 100%;
-    margin: 0;
-    padding: 0;
+    min-height: 90px;
+    margin: 0 0 40px 115px;
+    max-width: 560px;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
   }
 
-  .about-helena-content-wrapper {
-    max-width: 700px;
+  .about-text {
+    line-height: 1.6;
   }
 
-  .image-wrapper {
+  .about-text :global(p) {
+    margin: 0 0 1em;
+  }
+
+  .about-text :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .about-text :global(strong) {
+    font-weight: 600;
+  }
+
+  .education-section {
+    box-sizing: border-box;
+    max-width: calc(900px + 3rem);
+    margin: 70px auto 90px;
+    padding-inline: 1.5rem;
+  }
+
+  .education-header {
+    padding-inline: 26px;
+  }
+
+  /* Vit ruta i en rosa ram, med guldblomman över högra hörnet */
+  .education-frame {
     position: relative;
-    width: 500px;
-    height: 500px;
+    margin-top: 35px;
+    padding: 24px;
+    background-color: rgba(255, 232, 229, 0.6);
+    border-radius: 48px;
   }
 
-  .svg-blob {
-    position: absolute;
-    height: 500px;
-    width: 480px;
-    top: 0;
-    left: 0;
+  .education-list {
+    margin: 0;
+    padding: 34px 40px 34px 48px;
+    background-color: rgba(255, 255, 255, 0.66);
+    border-radius: 34px;
+    line-height: 1.5;
   }
 
-  .about-helena-img {
+  .education-list li {
+    margin-block: 16px;
+    padding-left: 4px;
+  }
+
+  .education-list li::marker {
+    color: #cfa734;
+  }
+
+  .education-flower {
     position: absolute;
-    top: 10%;
-    left: 4%;
-    z-index: 2;
-    height: 400px;
-    width: 100%;
-    object-fit: contain;
+    right: -34px;
+    bottom: -26px;
+    width: 200px;
+    height: auto;
+    opacity: 0.67;
+    pointer-events: none;
+  }
+
+  /* Tunna guldlinjer med Helenas hjärta i mitten */
+  .about-divider {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    max-width: 380px;
+    margin: 80px auto 0;
+  }
+
+  .about-divider::before,
+  .about-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #cfa734;
+    opacity: 0.5;
+  }
+
+  .about-divider img {
+    width: 42px;
+    height: auto;
+  }
+
+  /* Mindre blomma, så att den inte hamnar över de längsta raderna */
+  @media (max-width: 1060px) {
+    .education-flower {
+      right: -6px;
+      width: 130px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .about-fairy {
+      top: -85px;
+      width: 125px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .about-section .about-heading {
+      margin-left: 0;
+      text-align: center;
+    }
+
+    /* Porträttet i mitten, halvvägs ovanför den vita rutan */
+    .about-box {
+      margin: 150px 0 0;
+      padding: 125px 24px 34px;
+      border-radius: 32px;
+    }
+
+    .about-portrait {
+      top: -110px;
+      left: 50%;
+      width: 210px;
+      height: 210px;
+      margin-left: -105px;
+    }
+
+    .about-fairy {
+      top: -58px;
+      right: -18px;
+      width: 74px;
+    }
+
+    .about-intro {
+      min-height: 0;
+      margin: 0 0 24px;
+      font-size: 1.15rem;
+      text-align: center;
+    }
+
+    .education-header {
+      padding-inline: 0;
+      text-align: center;
+    }
+
+    .education-frame {
+      padding: 12px;
+      border-radius: 32px;
+    }
+
+    /* Plats för blomman under listan */
+    .education-list {
+      padding: 18px 20px 130px 32px;
+      border-radius: 24px;
+    }
+
+    .education-flower {
+      right: 4px;
+      bottom: -18px;
+      width: 92px;
+    }
   }
 </style>
