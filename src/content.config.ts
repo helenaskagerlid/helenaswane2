@@ -131,10 +131,26 @@ const aboutPage = defineCollection({
   loader: glob({ pattern: ["ommig.yml"], base: "src/content/pages" }),
   schema: ({ image }) =>
     z.object({
-      heading: z.string(),
-      text: z.string(),
-      image: image(),
-      imageAlt: z.string(),
+      about: z.object({
+        heading: z.string(),
+        intro: z.string(),
+        text: z.string(),
+        image: image(),
+        imageAlt: z.string(),
+        drawing: image().optional(),
+      }),
+      voices: z.object({
+        heading: z.string(),
+        subheading: z.string().optional(),
+        image: image().optional(),
+        items: z.array(z.object({ quote: z.string(), name: z.string() })),
+      }),
+      education: z.object({
+        heading: z.string(),
+        subheading: z.string().optional(),
+        items: z.array(z.string()),
+        drawing: image().optional(),
+      }),
     }),
 });
 

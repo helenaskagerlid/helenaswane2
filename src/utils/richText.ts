@@ -3,11 +3,12 @@
 // Samma logik finns i public/admin/preview.js så att förhandsvisningen ser likadan ut.
 
 const escapeHtml = (text: string) =>
-  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  text.replace(/&(?!(?:amp|lt|gt);)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const inline = (text: string) =>
   escapeHtml(text)
     .replace(/\\([\\`*_{}\[\]()#+\-.!])/g, "$1")
+    .replace(/\\(&lt;|&gt;)/g, "$1")
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/__(.+?)__/g, "<strong>$1</strong>")
     .replace(/\*(.+?)\*/g, "<em>$1</em>")
@@ -45,4 +46,9 @@ export const richText = (text = ""): string =>
     .map(renderBlock)
     .join("")
     // Listpunkter med tom rad emellan blir ändå en och samma lista
-    .replace(/<\/ul><ul>/g, "");
+    .replace(/<\/ul><ul>/g, "")
+    // En rad som slutar med kolon direkt före en lista blir rubrik i listans ruta
+    .replace(
+      /<p>((?:(?!<\/p>).)*:)<\/p><ul>((?:(?!<\/ul>).)*)<\/ul>/g,
+      '<div class="list-box"><p class="list-title">$1</p><ul>$2</ul></div>'
+    );

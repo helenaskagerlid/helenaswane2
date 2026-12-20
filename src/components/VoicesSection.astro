@@ -1,0 +1,192 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  heading: string;
+  subheading?: string;
+  image?: ImageMetadata;
+  items: { quote: string; name: string }[];
+  /** Vilka rutor som är rosa: mittenkolumnen eller varannan */
+  pattern?: "middle" | "alternating";
+}
+
+const {
+  heading,
+  subheading,
+  image,
+  items,
+  pattern = "middle",
+} = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class:list={["voices-section", pattern]}>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wdth@75..100&display=swap"
+        rel="stylesheet"
+      />
+      <div class="voices-header">
+        <h2 class="voices-heading">{heading}</h2>
+        {subheading && <p class="voices-subheading">{subheading}</p>}
+      </div>
+      <div class="voices-band">
+        {image && <Image class="voices-bg" src={image} alt="" width={2000} />}
+        <div class="voices-grid">
+          {items.map((voice) => (
+            <figure class="voice">
+              <blockquote>“{voice.quote}”</blockquote>
+              <figcaption>{voice.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .voices-heading {
+    font-size: clamp(1.4rem, 0.2rem + 2vw, 2.5rem);
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #cfa734;
+    margin: 0;
+  }
+
+  .voices-subheading {
+    font-size: 1.1rem;
+    margin: 10px 0 0;
+  }
+
+  .voices-section {
+    margin-top: 90px;
+  }
+
+  .voices-header {
+    box-sizing: border-box;
+    max-width: calc(1000px + 3rem);
+    margin: 0 auto 10px;
+    padding-inline: 1.5rem;
+  }
+
+  .voices-band {
+    position: relative;
+    padding: 80px 1.5rem 90px;
+  }
+
+  .voices-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.88;
+  }
+
+  /* Mjukt tonade kanter upptill och nertill, som bakom Frågor och svar */
+  .voices-bg {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 14%,
+      black 86%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 14%,
+      black 86%,
+      transparent
+    );
+  }
+
+  /* Tre kolumner. Rutorna är lika höga på varje rad */
+  .voices-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 45px 40px;
+    max-width: 1000px;
+    margin-inline: auto;
+  }
+
+  .voice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-height: 220px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 30px 26px;
+    text-align: center;
+    font-family: "Noto Serif Ethiopic", "Noto Serif", Georgia, serif;
+    font-stretch: 85%;
+    font-size: 1.08rem;
+    line-height: 1.55;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 40px;
+    /* Guldskimmer bakom rutan */
+    box-shadow: 6px 10px 26px rgba(207, 167, 52, 0.32);
+  }
+
+  /* Rosa i mitten, eller varannan ruta rosa */
+  .middle .voice:nth-child(3n + 2),
+  .alternating .voice:nth-child(even) {
+    background-color: rgba(255, 232, 229, 0.85);
+  }
+
+  .voice blockquote {
+    margin: 0;
+  }
+
+  /* Surfplatta: två rutor i bredd, rosa rutor som ett schackbräde */
+  @media (max-width: 900px) {
+    .voices-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px;
+    }
+
+    .voices-section .voice:nth-child(n) {
+      background-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .voices-section .voice:nth-child(4n + 2),
+    .voices-section .voice:nth-child(4n + 3) {
+      background-color: rgba(255, 232, 229, 0.85);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .voices-header {
+      text-align: center;
+    }
+
+    .voices-band {
+      padding-block: 60px 70px;
+    }
+
+    .voices-grid {
+      grid-template-columns: 1fr;
+      gap: 22px;
+      max-width: 340px;
+    }
+
+    .voice {
+      min-height: 0;
+      border-radius: 30px;
+    }
+
+    .voices-section .voice:nth-child(n) {
+      background-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .voices-section .voice:nth-child(even) {
+      background-color: rgba(255, 232, 229, 0.85);
+    }
+  }
+</style>

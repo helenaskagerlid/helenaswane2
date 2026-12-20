@@ -12,10 +12,11 @@ const assetUrl = (getAsset, path) => (path ? getAsset(path).toString() : null);
 
 // Samma textformatering som src/utils/richText.ts (fetstil, kursiv, punktlistor)
 const escapeHtml = (text) =>
-  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  text.replace(/&(?!(?:amp|lt|gt);)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const inline = (text) =>
   escapeHtml(text)
     .replace(/\\([\\`*_{}\[\]()#+\-.!])/g, "$1")
+    .replace(/\\(&lt;|&gt;)/g, "$1")
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/__(.+?)__/g, "<strong>$1</strong>")
     .replace(/\*(.+?)\*/g, "<em>$1</em>")
@@ -47,7 +48,11 @@ const richText = (text) =>
     .filter(Boolean)
     .map(renderBlock)
     .join("")
-    .replace(/<\/ul><ul>/g, "");
+    .replace(/<\/ul><ul>/g, "")
+    .replace(
+      /<p>((?:(?!<\/p>).)*:)<\/p><ul>((?:(?!<\/ul>).)*)<\/ul>/g,
+      '<div class="list-box"><p class="list-title">$1</p><ul>$2</ul></div>'
+    );
 const richDiv = (text) =>
   h("div", { className: "rich-text", dangerouslySetInnerHTML: { __html: richText(text) } });
 
@@ -348,51 +353,116 @@ const CoachingPreview = createClass({
           get("stories", "subheading") &&
             h("p", { className: "stories-subheading" }, get("stories", "subheading"))
         ),
-        ...toJS(get("stories", "items"))
-          .reduce((rows, story, i) => (i % 2 ? rows[rows.length - 1].push(story) : rows.push([story]), rows), [])
-          .map((row, i) =>
+        h(
+          "div",
+          { className: "stories-grid" },
+          ...toJS(get("stories", "items")).map((story) =>
             h(
-              "div",
-              { className: "story-row" + (i % 2 ? " alt" : "") },
-              h(
-                "div",
-                { className: "stories-grid" },
-                ...row.map((story) =>
-                  h(
-                    "figure",
-                    { className: "story" },
-                    h("span", { className: "quote-mark" }, "\u201C"),
-                    h("h3", { className: "story-title" }, story.title),
-                    h("blockquote", {}, ...paragraphs(story.quote).map((p) => h("p", {}, p))),
-                    h("figcaption", {}, "~ " + (story.name || ""))
-                  )
-                )
-              )
+              "figure",
+              { className: "story" },
+              h("img", { className: "story-bubble", src: "/pratbubbla-hjarta.png", alt: "" }),
+              h("h3", { className: "story-title" }, story.title),
+              h("blockquote", {}, ...paragraphs(story.quote || "").map((p) => h("p", {}, p))),
+              h("figcaption", {}, "~ " + (story.name || ""))
             )
-          ),
+          )
+        ),
         bookDivider()
       )
     );
   },
 });
 
-const TextPagePreview = createClass({
+// Samma uppmärkning som src/pages/ommig.astro
+const AboutPreview = createClass({
   render() {
     const { entry, getAsset } = this.props;
-    const get = (key) => entry.getIn(["data", key]);
-    const image = assetUrl(getAsset, get("image"));
+    const get = (...path) => entry.getIn(["data", ...path]);
+    const toJS = (value) => (value && value.toJS ? value.toJS() : value || []);
+    const img = (className, ...path) => {
+      const src = assetUrl(getAsset, get(...path));
+      return src ? h("img", { className, src, alt: "" }) : null;
+    };
+    const heading = (tag, section) => h(tag, { className: "about-heading" }, get(section, "heading"));
+    const subheading = (section) =>
+      get(section, "subheading")
+        ? h("p", { className: "about-subheading" }, get(section, "subheading"))
+        : null;
 
     return h(
-      "section",
-      { className: "text-page" },
-      h("h2", { className: "text-page-heading" }, get("heading")),
-      ...paragraphs(get("text")).map((p) => h("p", {}, p)),
-      image &&
+      "div",
+      { className: "about-page" },
+      h(
+        "section",
+        { className: "about-section" },
+        heading("h1", "about"),
         h(
           "div",
-          { className: "blob-wrapper" },
-          h("img", { className: "blob-img", src: image, alt: get("imageAlt") || "" })
+          { className: "about-box" },
+          h(
+            "div",
+            { className: "about-portrait" },
+            img("about-photo", "about", "image"),
+            h("img", { className: "about-ring", src: "/ram-skimmer.png", alt: "" })
+          ),
+          img("about-fairy", "about", "drawing"),
+          h("p", { className: "about-intro" }, get("about", "intro")),
+          h("div", {
+            className: "about-text",
+            dangerouslySetInnerHTML: { __html: richText(get("about", "text")) },
+          })
         )
+      ),
+      h(
+        "section",
+        { className: "voices-section middle" },
+        h(
+          "div",
+          { className: "voices-header" },
+          h("h2", { className: "voices-heading" }, get("voices", "heading")),
+          get("voices", "subheading")
+            ? h("p", { className: "voices-subheading" }, get("voices", "subheading"))
+            : null
+        ),
+        h(
+          "div",
+          { className: "voices-band" },
+          img("voices-bg", "voices", "image"),
+          h(
+            "div",
+            { className: "voices-grid" },
+            ...toJS(get("voices", "items")).map((voice) =>
+              h(
+                "figure",
+                { className: "voice" },
+                h("blockquote", {}, "\u201C" + (voice.quote || "") + "\u201D"),
+                h("figcaption", {}, voice.name)
+              )
+            )
+          )
+        )
+      ),
+      h(
+        "section",
+        { className: "education-section" },
+        h(
+          "div",
+          { className: "education-header" },
+          heading("h2", "education"),
+          subheading("education")
+        ),
+        h(
+          "div",
+          { className: "education-frame" },
+          h(
+            "ul",
+            { className: "education-list" },
+            ...toJS(get("education", "items")).map((item) => h("li", {}, item))
+          ),
+          img("education-flower", "education", "drawing")
+        ),
+        h("div", { className: "about-divider" }, h("img", { src: "/hjarta-guld.png", alt: "" }))
+      )
     );
   },
 });
@@ -496,10 +566,13 @@ CMS.registerPreviewStyle(
 CMS.registerPreviewStyle(
   "https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300..600;1,300..600&family=Montserrat:wght@300;400;600&family=Parisienne&display=swap"
 );
+CMS.registerPreviewStyle(
+  "https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wdth@75..100&display=swap"
+);
 CMS.registerPreviewStyle("/admin/preview.css");
 CMS.registerPreviewTemplate("blog", BlogPreview);
 CMS.registerPreviewTemplate("startsida", HomePreview);
 CMS.registerPreviewTemplate("transformativcoaching", CoachingPreview);
-CMS.registerPreviewTemplate("ommig", TextPagePreview);
+CMS.registerPreviewTemplate("ommig", AboutPreview);
 CMS.registerPreviewTemplate("kontakt", ContactPreview);
 CMS.registerPreviewTemplate("nyhetsbrev", NewsletterPreview);

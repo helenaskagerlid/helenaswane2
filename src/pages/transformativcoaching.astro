@@ -32,11 +32,6 @@ const HEARTS = {
 const half = Math.ceil(faq.items.length / 2);
 const faqColumns = [faq.items.slice(0, half), faq.items.slice(half)];
 
-// Klientberättelserna visas två och två, på band med varannan bakgrundsfärg
-const storyRows = stories.items.reduce<(typeof stories.items)[]>(
-  (rows, story, i) => (i % 2 ? rows[rows.length - 1].push(story) : rows.push([story]), rows),
-  []
-);
 ---
 
 <BaseLayout
@@ -168,28 +163,29 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
       <h2 class="section-heading">{stories.heading}</h2>
       {stories.subheading && <p class="stories-subheading">{stories.subheading}</p>}
     </div>
-    {
-      storyRows.map((row, i) => (
-        <div class:list={["story-row", { alt: i % 2 === 1 }]}>
-          <div class="stories-grid">
-            {row.map((story) => (
-              <figure class="story">
-                <span class="quote-mark" aria-hidden="true">
-                  “
-                </span>
-                <h3 class="story-title">{story.title}</h3>
-                <blockquote>
-                  {paragraphs(story.quote).map((p) => (
-                    <p>{p}</p>
-                  ))}
-                </blockquote>
-                <figcaption>~ {story.name}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      ))
-    }
+    <div class="stories-grid">
+      {
+        stories.items.map((story) => (
+          <figure class="story">
+            <img
+              class="story-bubble"
+              src="/pratbubbla-hjarta.png"
+              alt=""
+              width="306"
+              height="240"
+              loading="lazy"
+            />
+            <h3 class="story-title">{story.title}</h3>
+            <blockquote>
+              {paragraphs(story.quote).map((p) => (
+                <p>{p}</p>
+              ))}
+            </blockquote>
+            <figcaption>~ {story.name}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
     <div class="book-divider">
       <a class="book-button" href="/kontakt">{buttonText}</a>
     </div>
@@ -315,25 +311,21 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
     max-width: 640px;
   }
 
-  /* Avsnitt med bild: rektangulär bild som går ut till vänsterkanten */
+  /* Avsnitt med bild: bild med mjuk båge upptill till vänster och texten
+     åt höger, i linje med texten i "Vad är Transformativ Coaching?" */
   .tc-section.has-image {
-    max-width: none;
-    justify-content: flex-start;
+    justify-content: space-between;
     align-items: stretch;
-    padding-left: 0;
-    gap: clamp(40px, 8vw, 120px);
   }
 
-  .has-image .section-text {
-    max-width: 600px;
-  }
-
-  /* Rubriken ligger på en egen rad, så att bilden börjar där
-     brödtexten börjar och slutar där den slutar */
+  /* Rubriken ligger på en egen rad. Bilden börjar i höjd med
+     rubriken och slutar där brödtexten slutar */
   @media (min-width: 801px) {
     .tc-section.has-image {
       display: grid;
-      grid-template-columns: min(25vw, 360px) minmax(0, 600px);
+      grid-template-columns: min(30vw, 360px) minmax(0, 640px);
+      justify-content: space-between;
+      column-gap: 60px;
       row-gap: 0;
     }
 
@@ -346,7 +338,7 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
     }
 
     .has-image .section-image {
-      grid-area: 2 / 1;
+      grid-area: 1 / 1 / 3 / 2;
     }
 
     .has-image .rich-text {
@@ -360,7 +352,6 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
 
   .section-image {
     position: relative;
-    flex: 0 0 min(32vw, 460px);
   }
 
   .section-image img {
@@ -371,6 +362,8 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
     height: 100%;
     object-fit: cover;
     opacity: 0.85;
+    /* Bågen är halva bildens bredd, så att toppen blir en hel halvcirkel */
+    border-radius: min(15vw, 180px) min(15vw, 180px) 24px 24px;
   }
 
   /* Teckning bredvid texten: på motsatt sida mot textblocket.
@@ -423,20 +416,39 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
     font-weight: 600;
   }
 
-  /* En punktlista blir en rosa ruta, som i Canva */
-  .rich-text :global(ul) {
+  /* En punktlista blir en rosa ruta, som i Canva. Lite genomskinlig,
+     så att den känns mjukare mot bakgrunden */
+  .rich-text :global(ul),
+  .rich-text :global(.list-box) {
     margin: 0 0 1.5em;
     padding: 24px 28px 24px 48px;
-    background-color: #fbe9eb;
+    background-color: rgba(251, 233, 235, 0.7);
     border-radius: 24px;
   }
 
+  /* En rad som slutar med kolon direkt före listan blir rubrik i rutan */
+  .rich-text :global(.list-box) {
+    padding: 26px 28px 22px;
+  }
+
+  .rich-text :global(.list-box ul) {
+    margin: 0;
+    padding: 0 0 0 20px;
+    background: none;
+    border-radius: 0;
+  }
+
+  .rich-text :global(.list-title) {
+    margin: 0 0 12px;
+    font-weight: 600;
+  }
+
   .rich-text :global(li) {
-    margin-block: 4px;
+    margin-block: 8px;
   }
 
   .rich-text :global(li::marker) {
-    color: #ff3b9c;
+    color: #cfa734;
   }
 
   /* Boka-knapp mellan två tunna guldlinjer */
@@ -521,7 +533,22 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.45;
+    opacity: 0.3;
+    /* Bilden tonas in och ut upptill och nertill */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 20%,
+      black 80%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 20%,
+      black 80%,
+      transparent
+    );
   }
 
   .faq-inner {
@@ -531,7 +558,8 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
     text-align: center;
   }
 
-  /* Två kolumner, varannan rad ljusrosa och varannan klarrosa, som i Canva */
+  /* Två kolumner med vita rutor. Kanten till vänster är
+     varannan rad rosa och varannan ljusare rosa */
   .faq-list {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -546,13 +574,9 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
   }
 
   .faq-item {
-    background-color: #fcc0c5;
-    color: #5a5656;
-  }
-
-  .faq-item.bright {
-    background-color: #ff449f;
-    color: white;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+    overflow: hidden;
   }
 
   .faq-item summary {
@@ -563,10 +587,15 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
     /* Plats för två rader, så att kolumnernas rader ligger i linje */
     min-height: 68px;
     box-sizing: border-box;
-    padding: 10px 18px;
+    padding: 12px 24px;
+    border-left: 6px solid #ff3b9c;
     cursor: pointer;
     font-weight: 500;
     list-style: none;
+  }
+
+  .faq-item.bright summary {
+    border-left-color: #fcc0c5;
   }
 
   .faq-item summary::-webkit-details-marker {
@@ -575,8 +604,9 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
 
   .faq-item summary::after {
     content: "+";
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     line-height: 1;
+    color: #ff3b9c;
     transition: transform 0.2s;
   }
 
@@ -585,10 +615,7 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
   }
 
   .faq-item .rich-text {
-    padding: 18px 18px 6px;
-    /* Ljus bakgrund och mörk text, så att långa svar är lätta att läsa */
-    background-color: rgba(255, 255, 255, 0.85);
-    color: #5a5656;
+    padding: 4px 24px 8px 30px;
   }
 
   .stories-section {
@@ -606,24 +633,20 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
 
   .stories-subheading {
     font-style: italic;
-    margin: 0 0 30px;
+    margin: 0;
   }
 
-  /* Varannat band ljusrosa, som i Canva */
-  .story-row {
-    padding: 40px 1.5rem;
-  }
-
-  .story-row.alt {
-    background-color: #fdf2f2;
-  }
-
+  /* Två kolumner med en pratbubbla med hjärta ovanför varje berättelse,
+     som i Canva. Bubblan sticker ut lite till vänster om texten, så hela
+     gruppen flyttas lika mycket åt höger för att ligga i mitten */
   .stories-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 60px;
-    max-width: 900px;
-    margin-inline: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 70px 90px;
+    box-sizing: border-box;
+    max-width: calc(900px + 3rem + 80px);
+    margin: 60px auto 0;
+    padding: 0 1.5rem 0 calc(1.5rem + 80px);
   }
 
   .story {
@@ -632,30 +655,17 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
     margin: 0;
   }
 
-  .quote-mark {
-    font-family: "Parisienne", cursive;
-    font-size: 5rem;
-    line-height: 0.7;
-    height: 34px;
-    color: #cfa734;
-    text-align: center;
+  .story-bubble {
+    display: block;
+    width: 120px;
+    height: auto;
+    margin: 0 0 8px -80px;
   }
 
   .story-title {
     font-size: 1rem;
     font-weight: 600;
-    text-align: center;
-    margin: 12px 0 28px;
-  }
-
-  /* Kort guldlinje under rubriken */
-  .story-title::after {
-    content: "";
-    display: block;
-    width: 70%;
-    height: 1px;
-    margin: 14px auto 0;
-    background-color: #cfa734;
+    margin: 0 0 16px;
   }
 
   .story blockquote {
@@ -706,38 +716,42 @@ const storyRows = stories.items.reduce<(typeof stories.items)[]>(
       max-height: 170px;
     }
 
-    /* På mobilen: bilden över hela bredden */
+    /* På mobilen: bilden med båge ovanför texten */
     .section-image {
-      flex-basis: auto;
-      align-self: stretch;
-      margin-inline: -1.5rem;
+      width: min(100%, 320px);
     }
 
     .section-image img {
       position: static;
       height: auto;
-      aspect-ratio: 3 / 2;
+      aspect-ratio: 4 / 5;
+      border-radius: 160px 160px 24px 24px;
     }
 
+    /* En kolumn, med bubblan ovanför rubriken */
     .stories-grid {
       grid-template-columns: 1fr;
-      gap: 40px;
+      gap: 50px;
+      margin-top: 40px;
+      padding-inline: 1.5rem;
+    }
+
+    .story-bubble {
+      width: 96px;
+      margin-left: -6px;
     }
 
     .faq-list {
       grid-template-columns: 1fr;
     }
 
-    /* En kolumn: varannan fråga ljusrosa och varannan klarrosa */
-    .faq-item,
-    .faq-item.bright {
-      background-color: #fcc0c5;
-      color: #5a5656;
+    /* En kolumn: kanten är varannan fråga rosa och varannan ljusare rosa */
+    .faq-item.bright summary {
+      border-left-color: #ff3b9c;
     }
 
-    .faq-item.bright-mobile {
-      background-color: #ff449f;
-      color: white;
+    .faq-item.bright-mobile summary {
+      border-left-color: #fcc0c5;
     }
 
     /* Rubriken får bryta rad på mobilen. Citattecknet ligger till

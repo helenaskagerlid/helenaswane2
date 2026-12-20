@@ -49,8 +49,6 @@ sections:
       Ibland känns ett skifte tydligt redan under sessionen och ibland märks det mer efteråt. Oavsett fortsätter den inre processen efter sessionen, när nya insikter, känslor och sätt att vara får möjlighet att landa och integreras.
 
       *Intentionen med mitt arbete är att du ska få möjlighet att stärka kontakten med din egen förmåga att möta och finnas där för dig själv. Så att du kan känna alltmer trygghet, tillit och stöd inifrån.*
-    showHeart: true
-    heartStyle: outline
   - heading: Hur en session går till
     text: |-
       En session är en guidad process där du får möjlighet att landa, känna in och vara med det som är aktuellt för dig just nu. Sessionerna sker online via Zoom, så att du kan sitta hemma eller på en annan plats där du känner dig trygg och ostörd.
@@ -90,8 +88,7 @@ sections:
       *Du behöver inte alltid veta exakt vad som behöver förändras. Det räcker att det finns en nyfikenhet på vad som skulle kunna bli annorlunda.*
 
       **Det här är en inbjudan till att hitta hem till dig själv.**
-    showHeart: true
-    heartStyle: filled
+    showButton: true
 faq:
   heading: Frågor och svar
   image: /src/assets/media/appelblom.jpg
@@ -193,16 +190,15 @@ stories:
   subheading: Några personliga upplevelser av Transformativ Coaching
   items:
     - title: En bättre relation till hela mig
-      quote: Var ska jag börja? Att ha haft sessioner en längre tid med Helena har gjort så stor skillnad för mig. Sessionerna i sig är väldigt kreativa, lekfulla och hjälper mig att skifta snabbt och kärleksfullt. Helena gör att de känns både trygga, varma och proffsiga. Nu känner jag mig generellt sett gladare och att jag har en högre energi. Men även de lägre perioderna är enklare att hantera tack vare alla verktyg jag fått av Helena. Bäst av allt är nog att jag fått en bättre relation till hela mig. Tusen tack!
-      name: Helena
-    - title: Trygg, sedd och omhändertagen
       quote: |-
-        Jag bokade sessionen för att jag ville ha hjälp att släppa på vissa hinder och kände förtroende för dig.
+        Var ska jag börja? Att ha haft sessioner en längre tid med Helena har gjort så stor skillnad för mig.
 
-        Jag ser att du är som gjord för detta Helena, för jag kände mig trygg, sedd och omhändertagen. Så lekande lätt som du hjälpte mig att släpp på det som hindrat mig.
+        Sessionerna i sig är väldigt kreativa, lekfulla och hjälper mig att skifta snabbt och kärleksfullt. Helena gör att de känns både trygga, varma och proffsiga.
 
-        Helena är lyhörd och förtroendeingivande
-      name: Lisa
+        Nu känner jag mig generellt sett gladare och att jag har en högre energi. Men även de lägre perioderna är enklare att hantera tack vare alla verktyg jag fått av Helena.
+
+        Bäst av allt är nog att jag fått en bättre relation till hela mig. Tusen tack!
+      name: Helena
     - title: Från uppgivenhet till ”Yes, jag fixar detta!”
       quote: |-
         Tack Helena för en underbar och lekfull session. Fick mig att gå från att känna trötthet och uppgivenhet över min oförmåga att få gjort det jag tänkt till att känna glädje och "Yes, jag fixar detta!"
@@ -211,6 +207,16 @@ stories:
 
         Jag kände direkt ett stort förtroende och det var lätt att prata med dig. Du är proffsig i ditt arbete och jag kan bara varmt rekommendera andra att jobba med dig.
       name: Ulrica
+    - title: Intuitiv vägledning som träffar på djupet
+      quote: |-
+        Helena är en trygg, kunnig och väldigt empatisk coach och vägledare. Hon är inkännande och intuitiv.
+
+        Under sessionen så vägleder och poängterar hon saker som bubblar upp inom mig och det träffar på djupet.
+
+        Känslan efter en session är trygghet, lugn och större insikter om mig själv och det som sker omkring mig.
+
+        Helena är en varm person som stöttar helhjärtat och hon vill verkligen se sin klient blomstra och må bra
+      name: Jenny
     - title: Clarity and empowerment
       quote: |-
         I had the opportunity to work with Helena and she is absolutely amazing!
@@ -219,20 +225,14 @@ stories:
 
         I wholeheartedly recommend her to anyone looking to live their life on a more easeful and fulfilling level. Her expertise, compassion, and guidance are invaluable, and I am grateful for the positive impact she has had on my life.
       name: Daniella
-    - title: Ett verktyg för livet
+    - title: Trygg, sedd och omhändertagen
       quote: |-
-        Av nyfikenhet och behov att komma fram till hur jag ska ändra på gamla vanor så anmälde jag med till att bli coachad av Helena.
+        Jag bokade sessionen för att jag ville ha hjälp att släppa på vissa hinder och kände förtroende för dig.
 
-        Jag var lite nervös innan men Helena är så lugn och enkel så det släppte rätt fort.
+        Jag ser att du är som gjord för detta Helena, för jag kände mig trygg, sedd och omhändertagen. Så lekande lätt som du hjälpte mig att släppa på det som hindrat mig.
 
-        Jag tycker att Helena kom med riktigt bra tekniker som jag kommer att använda till flera områden i mitt liv.
-
-        jag kan verkligen rekommendera Helena som kan förklara och kan komma in på problemet fort och lösningar på problemet.
-
-        Jag har fått ett verktyg för livet.
-
-        Tack
-      name: Therese
+        Helena är lyhörd och förtroendeingivande
+      name: Lisa
     - title: Ett nytt sätt att se på det som varit svårt
       quote: |-
         Det var spännande att testa på hypnos och hur det hjälpte mig att förstå mer varför jag upplevde mitt problem. Nu kan jag se på det på ett annat sätt vilket gör stor skillnad!
@@ -241,3 +241,27 @@ stories:
 
         Jag vill verkligen rekommendera dig till alla som vill få hjälp till förändring!
       name: Åsa
+    - title: Livet känns lättare och härligare
+      quote: |-
+        Jag älskar de här sessionerna!!
+
+        Efter tre sessioner med change work med Helena är min upplevelse en FASCINATION över vad som händer!
+
+        Det är som att Helena jobbar med magi, för utan att man direkt vet vad som ”pågår” så känns livet lättare och härligare efteråt!!
+
+        Varje session har varit olik den andra och väldigt fint anpassad efter min situation i stunden. Helena är mycket skicklig på att känna in vad som behövs och skräddarsy sessionen efter det!
+
+        Jag är fascinerad över resultaten jag upplevt och väldigt tacksam!! Jag rekommenderar alla att testa!! Tack, Helena!!
+      name: Johanna
+    - title: Ett verktyg för livet
+      quote: |-
+        Av nyfikenhet och behov att komma fram till hur jag ska ändra på gamla vanor så anmälde jag med till att bli coachad av Helena.
+
+        Jag var lite nervös innan men Helena är så lugn och enkel så det släppte rätt fort.
+
+        Jag tycker att Helena kom med riktigt bra tekniker som jag kommer att använda till flera områden i mitt liv.
+
+        Jag kan verkligen rekommendera Helena som kan förklara och kan komma in på problemet fort och lösningar på problemet.
+
+        Jag har fått ett verktyg för livet. Tack
+      name: Therese
