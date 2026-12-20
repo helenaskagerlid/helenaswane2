@@ -415,7 +415,7 @@ const AboutPreview = createClass({
       ),
       h(
         "section",
-        { className: "voices-section middle soft-edges equal" },
+        { className: "voices-section middle" },
         h(
           "div",
           { className: "voices-header" },

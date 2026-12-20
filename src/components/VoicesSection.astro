@@ -9,10 +9,6 @@ interface Props {
   items: { quote: string; name: string }[];
   /** Vilka rutor som är rosa: mittenkolumnen eller varannan */
   pattern?: "middle" | "alternating";
-  /** Bakgrundsbildens kanter upptill och nertill */
-  edges?: "soft" | "sharp";
-  /** Lika höga rutor, eller efter textens längd */
-  sizes?: "equal" | "varied";
 }
 
 const {
@@ -21,14 +17,12 @@ const {
   image,
   items,
   pattern = "middle",
-  edges = "soft",
-  sizes = "equal",
 } = Astro.props;
 ---
 
 {
   items.length > 0 && (
-    <section class:list={["voices-section", pattern, `${edges}-edges`, sizes]}>
+    <section class:list={["voices-section", pattern]}>
       <link
         href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wdth@75..100&display=swap"
         rel="stylesheet"
@@ -92,7 +86,7 @@ const {
   }
 
   /* Mjukt tonade kanter upptill och nertill, som bakom Frågor och svar */
-  .soft-edges .voices-bg {
+  .voices-bg {
     -webkit-mask-image: linear-gradient(
       to bottom,
       transparent,
@@ -144,15 +138,6 @@ const {
   .middle .voice:nth-child(3n + 2),
   .alternating .voice:nth-child(even) {
     background-color: rgba(255, 232, 229, 0.85);
-  }
-
-  /* Rutor som är olika höga beroende på hur lång texten är */
-  .varied .voices-grid {
-    align-items: center;
-  }
-
-  .varied .voice {
-    min-height: 0;
   }
 
   .voice blockquote {

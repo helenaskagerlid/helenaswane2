@@ -728,7 +728,7 @@ h3 {
   }
 
   /* Mjukt tonade kanter upptill och nertill, som bakom Frågor och svar */
-  .soft-edges .voices-bg {
+  .voices-bg {
     -webkit-mask-image: linear-gradient(
       to bottom,
       transparent,
@@ -780,15 +780,6 @@ h3 {
   .middle .voice:nth-child(3n + 2),
   .alternating .voice:nth-child(even) {
     background-color: rgba(255, 232, 229, 0.85);
-  }
-
-  /* Rutor som är olika höga beroende på hur lång texten är */
-  .varied .voices-grid {
-    align-items: center;
-  }
-
-  .varied .voice {
-    min-height: 0;
   }
 
   .voice blockquote {
