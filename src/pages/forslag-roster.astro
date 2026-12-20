@@ -1,0 +1,77 @@
+---
+// Tillfällig sida där Helena kan jämföra förslagen för "Andras röster om mig".
+// Visar hela Om mig-sidan, med knappar längst ner för att byta förslag.
+// Länkas inte från menyn och syns inte på Google. Tas bort när hon har valt.
+import OmMig from "./ommig.astro";
+---
+
+<OmMig />
+
+<meta name="robots" content="noindex" />
+
+<nav class="proposal-switch" aria-label="Välj förslag">
+  <button type="button" data-proposal="1">Förslag 1</button>
+  <button type="button" data-proposal="2">Förslag 2</button>
+  <button type="button" data-proposal="3">Förslag 3</button>
+</nav>
+
+<script>
+  const section = document.querySelector<HTMLElement>(".voices-section")!;
+  const image = section.querySelector<HTMLElement>(".voices-bg");
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    ".proposal-switch button",
+  );
+
+  // 1: rosa i mitten, 2: varannan rosa, 3: rosa i mitten utan bakgrundsbild
+  function show(proposal: string) {
+    section.classList.toggle("alternating", proposal === "2");
+    section.classList.toggle("middle", proposal !== "2");
+    if (image) image.style.display = proposal === "3" ? "none" : "";
+    buttons.forEach((button) =>
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.proposal === proposal),
+      ),
+    );
+    history.replaceState(null, "", `?forslag=${proposal}`);
+  }
+
+  buttons.forEach((button) =>
+    button.addEventListener("click", () => show(button.dataset.proposal!)),
+  );
+
+  const chosen = new URLSearchParams(location.search).get("forslag") ?? "1";
+  show(["1", "2", "3"].includes(chosen) ? chosen : "1");
+</script>
+
+<style>
+  .proposal-switch {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    background-color: #5a5656;
+    border-radius: 999px;
+  }
+
+  .proposal-switch button {
+    padding: 10px 16px;
+    font: inherit;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    color: white;
+    background: none;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .proposal-switch button[aria-pressed="true"] {
+    color: #5a5656;
+    background-color: white;
+  }
+</style>
